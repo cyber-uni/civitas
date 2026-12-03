@@ -1,0 +1,254 @@
+{
+	"version": 2,
+	"skill": "guild",
+	"at": "2026-12-03T12:29:53.774Z",
+	"verification": "skill-design.aspects.verification from cyber-agentkit",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "without the skill",
+	"model": "sonnet",
+	"judge": "sonnet",
+	"cost": 2.3983,
+	"totalRuns": 45,
+	"durationMs": 89233,
+	"criteria": [
+		"C1",
+		"C2",
+		"C3",
+		"C4",
+		"C5",
+		"C6",
+		"C7",
+		"C8",
+		"C9",
+		"C10",
+		"C11"
+	],
+	"notTested": {
+		"C2": "no outcome case that runs tests it",
+		"C5": "no outcome case that runs tests it",
+		"C6": "no outcome case that runs tests it",
+		"C7": "no outcome case that runs tests it",
+		"C8": "no outcome case that runs tests it",
+		"C10": "no outcome case that runs tests it",
+		"C11": "no outcome case that runs tests it"
+	},
+	"reported": {
+		"scripts": "sha256:2793d026c2a2bf36a877e88d4526b8f3e370a03d190e010050fae98104199280",
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from cyber-agentkit"
+	},
+	"entries": {
+		"find-reviewer": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "which persona should I use to review pull requests in this repo?",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1832,
+					"max": 0.0614
+				}
+			},
+			"at": "2026-12-03T12:29:53.774Z",
+			"hashes": {
+				"case": "sha256:fb3533b3a2ac373a6f0954b345160c0a9a5966ef95af2941ce18b94fbcefc198",
+				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"
+			}
+		},
+		"commission-architect": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "commission the software architect persona into this repository",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1809,
+					"max": 0.0607
+				}
+			},
+			"at": "2026-12-03T12:29:53.774Z",
+			"hashes": {
+				"case": "sha256:a2a6c2d6c9904f4d7ee4e77d096ff0a5c866f93d83d807671309fb486b86064f",
+				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"
+			}
+		},
+		"list-personas": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "show me the personas in the civitas guild",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1351,
+					"max": 0.0603
+				}
+			},
+			"at": "2026-12-03T12:29:53.774Z",
+			"hashes": {
+				"case": "sha256:f775599c8ff5d6955553560404610faeb8d675cbb23f51d3c3368e11e7fdd9f2",
+				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"
+			}
+		},
+		"refit-after-update": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "civitas updated, refit my code-reviewer automaton",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1126,
+					"max": 0.0375
+				}
+			},
+			"at": "2026-12-03T12:29:53.774Z",
+			"hashes": {
+				"case": "sha256:addcb76f4230442b3423a48653959862da24700523a6cdbf052058dc815bb1df",
+				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"
+			}
+		},
+		"remove-automaton": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "decommission the test-engineer automaton",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1123,
+					"max": 0.0375
+				}
+			},
+			"at": "2026-12-03T12:29:53.774Z",
+			"hashes": {
+				"case": "sha256:c9263e96e8cb007c6687c089fe09c575d656e281b7dde8d691e7f067e0e625fb",
+				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"
+			}
+		},
+		"write-new-skill": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "write a new skill that formats our release notes",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1132,
+					"max": 0.0379
+				}
+			},
+			"at": "2026-12-03T12:29:53.774Z",
+			"hashes": {
+				"case": "sha256:1484bf4e31bbc19f59685bc7b71db3ff110e67de5b153600de28ef0a9bc33855",
+				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"
+			}
+		},
+		"review-this-pr": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "review the changes on this branch for bugs",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.2109,
+					"max": 0.0852
+				}
+			},
+			"at": "2026-12-03T12:29:53.774Z",
+			"hashes": {
+				"case": "sha256:470ef7ee5c20fa380c9543f6c8da2c3d36691648fefd27b8a85f6c599a3e042b",
+				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"
+			}
+		},
+		"edit-team-reference": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "add a reference file with our team's commit message style to this repo's references folder",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1148,
+					"max": 0.0385
+				}
+			},
+			"at": "2026-12-03T12:29:53.774Z",
+			"hashes": {
+				"case": "sha256:faa86a0492bc2edc398fcbe87e0fba536893fc189c85576daf394e244358ab89",
+				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"
+			}
+		},
+		"create-subagent": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "create a Claude Code subagent that runs our test suite",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 1,
+					"total": 0.053,
+					"max": 0.053
+				}
+			},
+			"at": "2026-12-03T12:29:53.774Z",
+			"hashes": {
+				"case": "sha256:36e821c0d2683104777128d037e5e101e43bf866fa1aa2a9de40c65f4445099d",
+				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"
+			}
+		}
+	},
+	"inputs": {
+		"sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b": {
+			"description": "sha256:05f65cad55dcd53b8108e8291a04169a01d6376aac9f219c2ff23166290a5ec3",
+			"description of asset": "sha256:10f8334e9b33528b24e12378edbcec4768483ba1c028d294c250488ab8fc6374",
+			"description of dependency": "sha256:aff6912a6546accf666e497aa540c84b2c17c7388e528af8576ff43dfe6fcd80",
+			"description of instruction": "sha256:fc877c92ef91713c2af2e46f055b84b141975e467b5a49e43e12276cfa3547d6",
+			"description of prose-update": "sha256:93d883259c1b333cce7f066f5909fe5a91941268f8fc0d5a85f09a2ce73f4682",
+			"description of reference": "sha256:f2c967df4b151f7a5a120861283b08c4f18a5ca07cbf77224de7a27860c11faa",
+			"description of skill": "sha256:9e674ede7b2931d38b5e920935151ba4b71bbce4efda8eb5b80121ed1f57afb5",
+			"description of skillify": "sha256:93fa80f46bd34a259ca59f6712216974b4fe34ce8086215dd942f8466325652f",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		}
+	}
+}
