@@ -3,20 +3,37 @@ on:
   push:
     branches: [main]
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+# No workflow-level concurrency: the called release workflow sets its own group,
+# `${{ github.workflow }}-${{ github.ref }}`, which resolves to this workflow's name. A
+# group here with the same key deadlocks and fails the run at startup.
 
 permissions: {}
 
 jobs:
+  code:
+    uses: repobuddy/.github/.github/workflows/pnpm-verify.yml@v2
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      os: '["ubuntu-latest"]'
+
+  # Diffs the tarball and runtime dependencies against the published version before
+  # anything publishes.
+  publish-gate:
+    uses: repobuddy/.github/.github/workflows/pnpm-publish-gate.yml@v2
+    needs: code
+    permissions:
+      contents: read
+
   # Secretless: GITHUB_TOKEN opens the Version Packages PR and approves its parked CI runs;
   # npm trusted publishing (OIDC) publishes. The trusted publisher registered at npmjs.com
   # names this file, release.yml. Keep the filename.
   release:
     uses: repobuddy/.github/.github/workflows/pnpm-release-changeset-oidc.yml@v2
+    needs: [code, publish-gate]
     permissions:
       contents: write
       pull-requests: write
       id-token: write
-      actions: write
+      actions: write # approves the Version Packages PR's parked runs
