@@ -4,7 +4,7 @@
  *   node scripts/civitas.mjs persona list [query] [--json]
  *   node scripts/civitas.mjs persona show <id> [--json]
  *   node scripts/civitas.mjs commission <id> [--as <name>] [--scope repo|user] [--form skill|agent] [--auto] [--dry-run] [--json]
- *   node scripts/civitas.mjs roster [--json]      name | scope | persona@version | status | standards | folder
+ *   node scripts/civitas.mjs roster [--outdated] [--json]      name | scope | persona@version | status | standards | folder
  *   node scripts/civitas.mjs refit <name> [--scope repo|user] [--dry-run] [--json]
  *   node scripts/civitas.mjs decommission <name> [--scope repo|user] [--dry-run] [--json]
  *
@@ -27,7 +27,7 @@ import { type Form, findRepoRoot, type Scope } from './placement.js'
 const USAGE = `usage: civitas.mjs persona list [query] [--json]
        civitas.mjs persona show <id> [--json]
        civitas.mjs commission <id> [--as <name>] [--scope repo|user] [--form skill|agent] [--auto] [--dry-run] [--json]
-       civitas.mjs roster [--json]
+       civitas.mjs roster [--outdated] [--json]
        civitas.mjs refit <name> [--scope repo|user] [--dry-run] [--json]
        civitas.mjs decommission <name> [--scope repo|user] [--dry-run] [--json]
 common: [--root <repository root>] [--plugin-root <folder>]
@@ -66,6 +66,7 @@ function run(argv: string[], io: Io) {
 			scope: { type: 'string' },
 			form: { type: 'string' },
 			auto: { type: 'boolean' },
+			outdated: { type: 'boolean' },
 			'dry-run': { type: 'boolean' },
 			json: { type: 'boolean' },
 			root: { type: 'string' },
@@ -138,14 +139,21 @@ function run(argv: string[], io: Io) {
 			return
 		}
 		case 'roster': {
-			const entries = roster(ctx)
+			const entries = roster(ctx).filter((a) => !values.outdated || a.outdated)
 			const lines = entries.map(
 				(a) =>
 					`${a.name} | ${a.scope} | ${a.persona}@${a.personaVersion} | ${
 						a.guildVersion === null ? 'persona not in the Guild' : a.outdated ? `refit to ${a.guildVersion}` : 'current'
 					} | ${a.references.join(' ') || '-'} | ${a.dir}`,
 			)
-			print(entries, lines.length > 0 ? `${lines.join('\n')}\n` : 'no automatons commissioned\n')
+			print(
+				entries,
+				lines.length > 0
+					? `${lines.join('\n')}\n`
+					: values.outdated
+						? 'no automaton needs a refit\n'
+						: 'no automatons commissioned\n',
+			)
 			return
 		}
 		case 'refit': {

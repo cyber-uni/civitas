@@ -68,6 +68,8 @@ function parsePersona(id: string, file: string, content: string): Persona {
 	if (text(data.id) !== id) {
 		throw new CivitasError('persona-invalid', `persona ${id} declares id ${text(data.id)}, not its folder name`)
 	}
+	const badRef = words(data.references).find((name) => !/^[a-z0-9][a-z0-9.-]*$/.test(name))
+	if (badRef) throw new CivitasError('persona-invalid', `persona ${id} loads ${badRef}, which is not a reference name`)
 	const sources = Array.isArray(data.sources)
 		? data.sources.map((s) => {
 				const entry = (s ?? {}) as Record<string, unknown>

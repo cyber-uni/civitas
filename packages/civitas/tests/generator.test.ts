@@ -334,3 +334,16 @@ describe('--json', () => {
 		expect(JSON.parse(out).personas).toHaveLength(2)
 	})
 })
+
+describe('roster --outdated', () => {
+	it('prints only the automatons whose persona has a newer version', () => {
+		commission(ctx, 'code-reviewer')
+		commission(ctx, 'test-engineer')
+		expect(cli(['roster', '--outdated']).out).toBe('no automaton needs a refit\n')
+		const file = join(ctx.pluginRoot, 'guild', 'code-reviewer', 'persona.md')
+		writeFileSync(file, readFileSync(file, 'utf8').replace('version: 1.0.0', 'version: 1.1.0'))
+		const { out } = cli(['roster', '--outdated'])
+		expect(out).toContain('code-reviewer | repo | code-reviewer@1.0.0 | refit to 1.1.0 |')
+		expect(out).not.toContain('test-engineer')
+	})
+})
