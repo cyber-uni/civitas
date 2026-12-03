@@ -18,9 +18,9 @@ function frontmatter(file: string): Record<string, unknown> {
 }
 
 describe('the shipped plugin', () => {
-	it('is named civitas and published as @cyber-uni/civitas', () => {
+	it('is named civitas and published as civitas', () => {
 		expect(readJson('plugin.json').name).toBe('civitas')
-		expect(readJson('package.json').name).toBe('@cyber-uni/civitas')
+		expect(readJson('package.json').name).toBe('civitas')
 	})
 
 	it.skipIf(skills.length === 0).each(skills)(
