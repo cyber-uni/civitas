@@ -1,0 +1,22 @@
+name: release
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  # Secretless: GITHUB_TOKEN opens the Version Packages PR and approves its parked CI runs;
+  # npm trusted publishing (OIDC) publishes. The trusted publisher registered at npmjs.com
+  # names this file, release.yml. Keep the filename.
+  release:
+    uses: repobuddy/.github/.github/workflows/pnpm-release-changeset-oidc.yml@v2
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+      actions: write
