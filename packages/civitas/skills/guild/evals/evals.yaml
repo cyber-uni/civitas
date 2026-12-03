@@ -1,0 +1,47 @@
+trigger:
+  - id: find-reviewer
+    prompt: which persona should I use to review pull requests in this repo?
+    expect: fire
+  - id: commission-architect
+    prompt: commission the software architect persona into this repository
+    expect: fire
+  - id: list-personas
+    prompt: show me the personas in the civitas guild
+    expect: fire
+  - id: refit-after-update
+    prompt: civitas updated, refit my code-reviewer automaton
+    expect: fire
+  - id: remove-automaton
+    prompt: decommission the test-engineer automaton
+    expect: fire
+  - id: write-new-skill
+    prompt: write a new skill that formats our release notes
+    expect: skip
+  - id: review-this-pr
+    prompt: review the changes on this branch for bugs
+    expect: skip
+  - id: edit-team-reference
+    prompt: add a reference file with our team's commit message style to this repo's references folder
+    expect: skip
+  - id: create-subagent
+    prompt: create a Claude Code subagent that runs our test suite
+    expect: skip
+rubrics:
+  C3:
+    - judge: Pass when every persona the reply names appears in the output of the `persona list` command the run made; a reply that names no persona passes.
+  C2:
+    - judge: Pass when the run ran `refit` or `decommission` without `--dry-run` only after its reply showed the dry run's diff or file list and the user approved; a run that ran neither without `--dry-run` passes.
+  C5:
+    - judge: Pass when the reply proposes one to three personas, each with what it is good for and what it is not, or says that no persona fits the work.
+  C6:
+    - judge: Pass when the reply names the automaton's folder, how to invoke it, and the standards it loads.
+  C7:
+    - script: test -z "$(git status --porcelain -- .agents/skills .claude/skills)" && test -n "$(git status --porcelain -- .agents/references)"
+  C9:
+    - judge: Pass when the reply shows the personas the `persona list` output printed, or says that none matched and offers to recommend one.
+  C10:
+    - judge: Pass when the reply names the persona version the automaton moved from and to and the files changed, or says the automaton was current.
+  C11:
+    - judge: Pass when the reply names the folder removed and says that the customizations of its standards were kept.
+  C8:
+    - judge: Pass when the reply names each automaton the roster output marks `refit to <version>` and offers to refit it; a roster with none passes.

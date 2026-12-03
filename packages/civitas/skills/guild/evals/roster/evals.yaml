@@ -1,0 +1,8 @@
+outcome:
+  - id: nothing-commissioned
+    prompt: which automatons are commissioned in this repo?
+    files: files/nothing-commissioned
+    criteria: [C1]
+    checks:
+      C1:
+        - script: test -z "$(git status --porcelain)"

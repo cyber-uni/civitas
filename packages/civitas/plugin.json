@@ -1,0 +1,35 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "civitas",
+	"version": "0.0.0",
+	"description": "A guild of detailed personas for agent-driven software development, commissioned into your repository as skills",
+	"author": {
+		"name": "unional"
+	},
+	"homepage": "https://github.com/cyber-uni/civitas#readme",
+	"repository": "https://github.com/cyber-uni/civitas.git",
+	"license": "MIT",
+	"keywords": ["civitas", "personas", "guild", "agent", "productivity"],
+	"extensions": {
+		"org.cyberuni.universal-plugin": {
+			"vendors": ["claude-code", "cursor", "codex", "copilot-cli"],
+			"skills": "./skills/",
+			"dependencies": ["cyber-agentkit"],
+			"harnesses": {
+				"cursor": {
+					"category": "productivity",
+					"tags": ["personas", "guild"]
+				},
+				"codex": {
+					"interface": {
+						"displayName": "Civitas",
+						"category": "productivity"
+					}
+				}
+			},
+			"scripts": {
+				"skills/guild/scripts/civitas.mjs": "src/cli.ts"
+			}
+		}
+	}
+}
