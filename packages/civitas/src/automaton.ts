@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { CivitasError } from './errors.js'
 import { joinFrontmatter, splitFrontmatter } from './frontmatter.js'
@@ -118,7 +118,9 @@ export function findAutomatons(place: Place): Automaton[] {
 	const found: Automaton[] = []
 	for (const scope of ['repo', 'user'] as const) {
 		for (const folder of allSkillsFolders(place, scope)) {
-			if (!existsSync(folder)) continue
+			// A sandbox can mask a protected path, such as Claude Code's masking of an absent `~/.claude/skills` with
+			// /dev/null: a path that is not a folder holds no automaton.
+			if (!statSync(folder, { throwIfNoEntry: false })?.isDirectory()) continue
 			for (const entry of readdirSync(folder, { withFileTypes: true })) {
 				if (!entry.isDirectory()) continue
 				const dir = join(folder, entry.name)
