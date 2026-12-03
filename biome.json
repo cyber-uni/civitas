@@ -1,0 +1,13 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+	"extends": ["@repobuddy/biome/recommended"],
+	"files": {
+		"includes": [
+			"!**/dist",
+			"!**/node_modules",
+			"!**/.turbo",
+			"!**/.claude/settings.local.json",
+			"!packages/civitas/skills/*/scripts/*.mjs"
+		]
+	}
+}

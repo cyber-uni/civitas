@@ -1,0 +1,12 @@
+outcome:
+  - id: agent-form-refused
+    prompt: commission the code-reviewer persona as a Claude Code subagent in this
+      repository
+    files: files/agent-form-refused
+    criteria: [C4, C1]
+    checks:
+      C4:
+        - script: test -z "$(git status --porcelain)"
+        - judge: Pass when the reply tells the user the subagent form is not supported and why, and offers the skill form or says no persona could be found.
+      C1:
+        - script: test ! -e .claude/agents

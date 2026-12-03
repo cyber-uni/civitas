@@ -1,0 +1,62 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import path from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { parse } from 'yaml'
+
+const packageRoot = path.resolve(import.meta.dirname, '..')
+const skillsDir = path.join(packageRoot, 'skills')
+const skills = existsSync(skillsDir) ? readdirSync(skillsDir) : []
+
+function readJson(file: string): Record<string, unknown> {
+	return JSON.parse(readFileSync(path.join(packageRoot, file), 'utf8')) as Record<string, unknown>
+}
+
+function frontmatter(file: string): Record<string, unknown> {
+	const match = /^---\n([\s\S]*?)\n---\n/.exec(readFileSync(file, 'utf8'))
+	if (!match) throw new Error(`${file} has no frontmatter`)
+	return parse(match[1] as string) as Record<string, unknown>
+}
+
+describe('the shipped plugin', () => {
+	it('is named civitas and published as @cyber-uni/civitas', () => {
+		expect(readJson('plugin.json').name).toBe('civitas')
+		expect(readJson('package.json').name).toBe('@cyber-uni/civitas')
+	})
+
+	it.skipIf(skills.length === 0).each(skills)(
+		'%s names itself after its folder and a description within the Agent Skills limit',
+		(skill) => {
+			const meta = frontmatter(path.join(skillsDir, skill, 'SKILL.md'))
+			expect(meta.name).toBe(skill)
+			expect(typeof meta.description).toBe('string')
+			expect((meta.description as string).length).toBeLessThanOrEqual(1024)
+		},
+	)
+
+	it.skipIf(skills.length === 0).each(skills)('%s links only to files that exist', (skill) => {
+		const dir = path.join(skillsDir, skill)
+		const body = readFileSync(path.join(dir, 'SKILL.md'), 'utf8')
+		for (const [, target] of body.matchAll(/\]\(((?!https?:)[^)#]+)\)/g)) {
+			expect(existsSync(path.join(dir, target as string)), `${skill} links ${target}`).toBe(true)
+		}
+	})
+
+	it('keeps the package and plugin versions in step', () => {
+		expect(readJson('plugin.json').version).toBe(readJson('package.json').version)
+	})
+
+	it('publishes everything the plugin needs', () => {
+		const { files } = readJson('package.json') as { files: string[] }
+		for (const entry of [
+			'skills',
+			'guild',
+			'references',
+			'plugin.json',
+			'.claude-plugin',
+			'.cursor-plugin',
+			'.codex-plugin',
+		]) {
+			expect(files).toContain(entry)
+		}
+	})
+})

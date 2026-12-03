@@ -1,0 +1,221 @@
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { dirname, join, relative } from 'node:path'
+import { createTwoFilesPatch } from 'diff'
+import {
+	type Automaton,
+	type AutomatonFile,
+	assertAutomatonName,
+	findAutomaton,
+	findAutomatons,
+	renderAutomaton,
+} from './automaton.js'
+import { CivitasError } from './errors.js'
+import { type Persona, readGuild, readPersona, searchGuild } from './guild.js'
+import { type Form, type Place, runningHarness, type Scope, skillsFolder } from './placement.js'
+import { hasStandard } from './standards.js'
+
+export interface Context extends Place {
+	readonly pluginRoot: string
+}
+
+// ── persona list / show ─────────────────────────────────────────────────────
+
+export function personaList(ctx: Context, query?: string) {
+	const { personas, problems } = readGuild(ctx.pluginRoot)
+	return {
+		personas: searchGuild(personas, query).map(({ id, title, summary }) => ({ id, title, summary })),
+		problems,
+	}
+}
+
+export function personaShow(ctx: Context, id: string) {
+	const persona = readPersona(ctx.pluginRoot, id)
+	return {
+		persona,
+		standards: persona.references.map((name) => ({ name, shipped: hasStandard(ctx.pluginRoot, name) })),
+	}
+}
+
+// ── commission ──────────────────────────────────────────────────────────────
+
+export interface CommissionOptions {
+	readonly as?: string | undefined
+	readonly scope?: Scope | undefined
+	readonly form?: Form | undefined
+	readonly auto?: boolean | undefined
+	readonly dryRun?: boolean | undefined
+}
+
+export interface WriteResult {
+	readonly name: string
+	readonly scope: Scope
+	readonly dir: string
+	readonly persona: string
+	readonly personaVersion: string
+	readonly harness: string
+	readonly files: readonly string[]
+	readonly written: boolean
+	readonly warnings: readonly string[]
+}
+
+function sectionWarnings(persona: Persona) {
+	return persona.missingSections.length > 0
+		? [`persona ${persona.id} has no ${persona.missingSections.join(', ')} section`]
+		: []
+}
+
+function writeFiles(dir: string, files: readonly AutomatonFile[]) {
+	for (const file of files) {
+		const target = join(dir, file.path)
+		mkdirSync(dirname(target), { recursive: true })
+		writeFileSync(target, file.content)
+	}
+}
+
+export function commission(ctx: Context, id: string, options: CommissionOptions = {}): WriteResult {
+	const form = options.form ?? 'skill'
+	const scope = options.scope ?? 'repo'
+	if (form === 'agent') {
+		const harness = runningHarness(ctx.env)
+		throw new CivitasError(
+			'form-unsupported',
+			`--form agent is not supported yet: cyber-agentkit detects the running harness (${harness}) but does not record where a harness reads subagent definitions, so the generator cannot place one. Use --form skill.`,
+		)
+	}
+	const persona = readPersona(ctx.pluginRoot, id)
+	const name = options.as ?? persona.id
+	assertAutomatonName(name)
+	const missing = persona.references.filter((ref) => !hasStandard(ctx.pluginRoot, ref))
+	if (missing.length > 0) {
+		throw new CivitasError(
+			'standard-not-found',
+			`persona ${persona.id} loads ${missing.join(', ')}, which the plugin does not ship under references/`,
+		)
+	}
+	const { folder, harness } = skillsFolder(ctx, scope)
+	const dir = join(folder, name)
+	if (existsSync(dir)) {
+		throw new CivitasError(
+			'automaton-exists',
+			`${dir} already exists: pick another name with --as, or refit or decommission ${name}`,
+		)
+	}
+	const files = renderAutomaton(ctx.pluginRoot, persona, { name, auto: options.auto ?? false })
+	if (!options.dryRun) writeFiles(dir, files)
+	return {
+		name,
+		scope,
+		dir,
+		persona: persona.id,
+		personaVersion: persona.version,
+		harness,
+		files: files.map((f) => f.path),
+		written: !options.dryRun,
+		warnings: sectionWarnings(persona),
+	}
+}
+
+// ── roster ──────────────────────────────────────────────────────────────────
+
+export interface RosterEntry extends Automaton {
+	/** The persona's version in the Guild now, or `null` when the Guild no longer has it. */
+	readonly guildVersion: string | null
+	readonly outdated: boolean
+}
+
+export function roster(ctx: Context): RosterEntry[] {
+	const { personas } = readGuild(ctx.pluginRoot)
+	return findAutomatons(ctx).map((automaton) => {
+		const guildVersion = personas.find((p) => p.id === automaton.persona)?.version ?? null
+		return { ...automaton, guildVersion, outdated: guildVersion !== null && guildVersion !== automaton.personaVersion }
+	})
+}
+
+// ── refit ───────────────────────────────────────────────────────────────────
+
+export interface RefitResult extends WriteResult {
+	readonly fromVersion: string
+	/** Files the refit removes: standards the persona no longer loads. */
+	readonly removed: readonly string[]
+	/** A unified diff of every file that changes; empty when the automaton is current. */
+	readonly diff: string
+}
+
+function existingFiles(dir: string) {
+	const files = new Map<string, string>()
+	const skill = join(dir, 'SKILL.md')
+	if (existsSync(skill)) files.set('SKILL.md', readFileSync(skill, 'utf8'))
+	const refs = join(dir, 'references')
+	if (existsSync(refs)) {
+		for (const name of readdirSync(refs)) {
+			if (name.endsWith('.default.md')) files.set(`references/${name}`, readFileSync(join(refs, name), 'utf8'))
+		}
+	}
+	return files
+}
+
+export function refit(ctx: Context, name: string, options: { scope?: Scope; dryRun?: boolean } = {}): RefitResult {
+	const automaton = findAutomaton(ctx, name, options.scope)
+	const persona = readPersona(ctx.pluginRoot, automaton.persona)
+	const files = renderAutomaton(ctx.pluginRoot, persona, { name: automaton.name, auto: automaton.auto })
+	const before = existingFiles(automaton.dir)
+	const after = new Map(files.map((f) => [f.path, f.content]))
+	const removed = [...before.keys()].filter((path) => !after.has(path))
+	const diff = [...new Set([...before.keys(), ...after.keys()])]
+		.sort()
+		.filter((path) => before.get(path) !== after.get(path))
+		.map((path) =>
+			createTwoFilesPatch(
+				before.has(path) ? `a/${path}` : '/dev/null',
+				after.has(path) ? `b/${path}` : '/dev/null',
+				before.get(path) ?? '',
+				after.get(path) ?? '',
+				undefined,
+				undefined,
+				{ headerOptions: { includeIndex: false, includeUnderline: false, includeFileHeaders: true } },
+			),
+		)
+		.join('')
+	if (!options.dryRun && diff) {
+		for (const path of removed) rmSync(join(automaton.dir, path))
+		writeFiles(automaton.dir, files)
+	}
+	return {
+		name: automaton.name,
+		scope: automaton.scope,
+		dir: automaton.dir,
+		persona: persona.id,
+		personaVersion: persona.version,
+		fromVersion: automaton.personaVersion,
+		harness: runningHarness(ctx.env),
+		files: files.map((f) => f.path),
+		removed,
+		diff,
+		written: !options.dryRun && diff !== '',
+		warnings: sectionWarnings(persona),
+	}
+}
+
+// ── decommission ────────────────────────────────────────────────────────────
+
+export function decommission(ctx: Context, name: string, options: { scope?: Scope; dryRun?: boolean } = {}) {
+	const automaton = findAutomaton(ctx, name, options.scope)
+	const files: string[] = []
+	const walk = (dir: string) => {
+		for (const entry of readdirSync(dir, { withFileTypes: true })) {
+			const path = join(dir, entry.name)
+			if (entry.isDirectory()) walk(path)
+			else files.push(relative(automaton.dir, path).split('\\').join('/'))
+		}
+	}
+	walk(automaton.dir)
+	if (!options.dryRun) rmSync(automaton.dir, { recursive: true, force: true })
+	return {
+		name: automaton.name,
+		scope: automaton.scope,
+		dir: automaton.dir,
+		persona: automaton.persona,
+		files: files.sort(),
+		removed: !options.dryRun,
+	}
+}
