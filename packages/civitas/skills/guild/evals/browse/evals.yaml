@@ -1,0 +1,5 @@
+outcome:
+  - id: search-no-match
+    prompt: search the guild for a persona that writes database migrations
+    files: files/search-no-match
+    criteria: [C3, C9]

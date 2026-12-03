@@ -1,0 +1,3 @@
+{
+	"extends": ["github>repobuddy/renovate-preset"]
+}

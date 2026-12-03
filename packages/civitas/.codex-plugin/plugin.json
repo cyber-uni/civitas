@@ -1,0 +1,17 @@
+{
+	"name": "civitas",
+	"version": "0.0.0",
+	"description": "A guild of detailed personas for agent-driven software development, commissioned into your repository as skills",
+	"author": {
+		"name": "unional"
+	},
+	"homepage": "https://github.com/cyber-uni/civitas#readme",
+	"repository": "https://github.com/cyber-uni/civitas.git",
+	"license": "MIT",
+	"keywords": ["civitas", "personas", "guild", "agent", "productivity"],
+	"skills": "./skills/",
+	"interface": {
+		"displayName": "Civitas",
+		"category": "productivity"
+	}
+}
