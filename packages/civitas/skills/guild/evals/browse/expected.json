@@ -1,0 +1,96 @@
+{
+	"version": 2,
+	"skill": "guild",
+	"at": "2026-12-03T12:29:53.774Z",
+	"verification": "skill-design.aspects.verification from cyber-agentkit",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "without the skill",
+	"model": "sonnet",
+	"judge": "sonnet",
+	"cost": 2.3983,
+	"totalRuns": 45,
+	"durationMs": 89233,
+	"criteria": [
+		"C1",
+		"C2",
+		"C3",
+		"C4",
+		"C5",
+		"C6",
+		"C7",
+		"C8",
+		"C9",
+		"C10",
+		"C11"
+	],
+	"notTested": {
+		"C2": "no outcome case that runs tests it",
+		"C5": "no outcome case that runs tests it",
+		"C6": "no outcome case that runs tests it",
+		"C7": "no outcome case that runs tests it",
+		"C8": "no outcome case that runs tests it",
+		"C10": "no outcome case that runs tests it",
+		"C11": "no outcome case that runs tests it"
+	},
+	"reported": {
+		"scripts": "sha256:2793d026c2a2bf36a877e88d4526b8f3e370a03d190e010050fae98104199280",
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from cyber-agentkit"
+	},
+	"entries": {
+		"search-no-match": {
+			"scope": "browse",
+			"status": "pass",
+			"passed": 2,
+			"ran": 3,
+			"criteria": {
+				"C3": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 3,
+					"baseline": {
+						"passed": 2,
+						"ran": 3
+					}
+				},
+				"C9": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 3,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.216,
+					"max": 0.0728
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.2193,
+					"max": 0.0808
+				}
+			},
+			"at": "2026-12-03T12:29:53.774Z",
+			"hashes": {
+				"case": "sha256:4cc961aa71f348b3ffeccbba2f87d562ba236e87685a72ed6e266446ac48142b",
+				"scope": "sha256:d47ce156bc8607721e678c5582b2c054291d038b083a6ba4f2fea024e2568b04"
+			}
+		}
+	},
+	"inputs": {
+		"sha256:d47ce156bc8607721e678c5582b2c054291d038b083a6ba4f2fea024e2568b04": {
+			"SKILL.md front matter": "sha256:2db9670efddde6bc7d332101b49f1c7ddfc7f33e18271e99fa874b38fdb37b6c",
+			"SKILL.md shared sections": "sha256:e6cbdc55307d68ba8e5b48405b4071e5b63f3912685fd69178c2ac9f5e57b252",
+			"SKILL.md router row for references/browse.md": "sha256:665b800275acff725b2b94e1b983518c788a24e2da65f2785d7b5342cdc58ce4",
+			"references/browse.md": "sha256:039b174bfb59e70aaf393a143eece6e5db802a9b9fee3f4c1561e3dd3db8ab2e",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		}
+	}
+}
