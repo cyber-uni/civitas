@@ -1,0 +1,78 @@
+{
+	"version": 2,
+	"skill": "guild",
+	"at": "2026-12-03T23:50:16.702Z",
+	"verification": "skill-design.aspects.verification from cyber-agentkit",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "without the skill",
+	"model": "sonnet",
+	"judge": "sonnet",
+	"cost": 6.3709,
+	"totalRuns": 93,
+	"durationMs": 294935,
+	"criteria": [
+		"C1",
+		"C2",
+		"C3",
+		"C4",
+		"C5",
+		"C6",
+		"C7",
+		"C8",
+		"C9",
+		"C10",
+		"C11"
+	],
+	"reported": {
+		"scripts": "sha256:97c170dba9bf0f46754a93a3c43a75a86ac9536075904828258d51692bae708e",
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from cyber-agentkit"
+	},
+	"entries": {
+		"customize-review-criteria": {
+			"scope": "customize",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C7": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 3,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.4406,
+					"max": 0.152
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.4589,
+					"max": 0.1621
+				}
+			},
+			"at": "2026-12-03T23:50:16.702Z",
+			"hashes": {
+				"case": "sha256:b630a4a8b925defb17c496d319e79dc5a3355a027b5f1c84e707fcfc575cf4a9",
+				"scope": "sha256:3bb4f944c3e6dcf8eea0982358aa49657a8b2b5fd01cd5e1dde6387b936af62b"
+			}
+		}
+	},
+	"inputs": {
+		"sha256:3bb4f944c3e6dcf8eea0982358aa49657a8b2b5fd01cd5e1dde6387b936af62b": {
+			"SKILL.md front matter": "sha256:2db9670efddde6bc7d332101b49f1c7ddfc7f33e18271e99fa874b38fdb37b6c",
+			"SKILL.md shared sections": "sha256:e6cbdc55307d68ba8e5b48405b4071e5b63f3912685fd69178c2ac9f5e57b252",
+			"SKILL.md router row for references/customize.md": "sha256:e08efd0220f8def12ee8ba9ac8151043ba8c74df756c8f52a4e1aba346c41470",
+			"references/customize.md": "sha256:242642d8c85622330755c9152dec9b1deb63beece4638d481001991a873f5bdc",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		}
+	}
+}

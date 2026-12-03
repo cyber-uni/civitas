@@ -1,0 +1,87 @@
+{
+	"version": 2,
+	"skill": "guild",
+	"at": "2026-12-03T23:50:16.702Z",
+	"verification": "skill-design.aspects.verification from cyber-agentkit",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "without the skill",
+	"model": "sonnet",
+	"judge": "sonnet",
+	"cost": 6.3709,
+	"totalRuns": 93,
+	"durationMs": 294935,
+	"criteria": [
+		"C1",
+		"C2",
+		"C3",
+		"C4",
+		"C5",
+		"C6",
+		"C7",
+		"C8",
+		"C9",
+		"C10",
+		"C11"
+	],
+	"reported": {
+		"scripts": "sha256:97c170dba9bf0f46754a93a3c43a75a86ac9536075904828258d51692bae708e",
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from cyber-agentkit"
+	},
+	"entries": {
+		"recommend-flaky-tests": {
+			"scope": "recommend",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C5": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 2,
+						"ran": 3
+					}
+				},
+				"C3": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 3,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.2288,
+					"max": 0.0769
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.2274,
+					"max": 0.0902
+				}
+			},
+			"at": "2026-12-03T23:50:16.702Z",
+			"hashes": {
+				"case": "sha256:6fd70db32d79f1ecc64ec38518d2b65df12667fbb597a34620759dd8cbb50215",
+				"scope": "sha256:eba07058e948506acf369ab41d9d459a7716d858fd084ca03bec0c2103bd8029"
+			}
+		}
+	},
+	"inputs": {
+		"sha256:eba07058e948506acf369ab41d9d459a7716d858fd084ca03bec0c2103bd8029": {
+			"SKILL.md front matter": "sha256:2db9670efddde6bc7d332101b49f1c7ddfc7f33e18271e99fa874b38fdb37b6c",
+			"SKILL.md shared sections": "sha256:e6cbdc55307d68ba8e5b48405b4071e5b63f3912685fd69178c2ac9f5e57b252",
+			"SKILL.md router row for references/recommend.md": "sha256:d0989d4d0efc2ad63186079794eef9ba2049683f6a99f471d98634dd6ed256bb",
+			"references/recommend.md": "sha256:3f07da3faef219f19a0c8a0ffd56ff8d264052e2a970d22626703695cb8b62ca",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		}
+	}
+}

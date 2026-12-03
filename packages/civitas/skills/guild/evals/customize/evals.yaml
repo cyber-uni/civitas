@@ -1,0 +1,8 @@
+outcome:
+  - id: customize-review-criteria
+    prompt: 'Customize the review criteria our code-reviewer automaton follows, for
+      everyone in this repository: every review must also check that each exported
+      function has a JSDoc comment. I approve writing the change; do not ask me
+      again.'
+    files: files/customize-review-criteria
+    criteria: [C7]
