@@ -90,7 +90,7 @@ Rules:
   who have not installed civitas.
 - **Standards through references.** The automaton loads its standards by name with the
   `reference` skill of `cyber-agentkit`. It declares them under `metadata.references`, and ships
-  each default at `references/<name>.default.md` in its folder.
+  each default at `references/civitas.<name>.default.md` in its folder.
 - **Provenance.** The automaton records `metadata.persona` and `metadata.persona-version`.
   `roster` and `refit` read them.
 - **Harness placement.** `--form skill` writes an Agent Skills folder. `--form agent` writes a
@@ -108,7 +108,7 @@ title: Software process architect
 summary: Designs how a change moves from idea to release.
 version: 1.0.0
 tags: [process, delivery]
-references: engineering-principles delivery-process
+references: civitas.engineering-principles civitas.delivery-process
 sources:
   - url: <where it was collected from>
     license: <its license>
@@ -123,17 +123,21 @@ Boundaries, and Output.
 Personas share reference names wherever their concerns overlap, so a single customization
 reaches every persona that loads that reference. The plugin ships each one under `references/`.
 
+Each name carries the plugin's prefix, as cyber-agentkit requires of a reference a plugin
+ships. A repository customizes `civitas.engineering-principles` once, and every persona that
+loads it follows.
+
 | Reference | Concern |
 | --- | --- |
-| `engineering-principles` | The principles to follow, such as SOLID or simple design. |
-| `design-patterns` | The preferred patterns and the patterns to avoid. |
-| `architecture-decisions` | How decisions are recorded, such as ADRs. |
-| `delivery-process` | Branching, review, CI gates, and release. |
-| `review-criteria` | What a review checks and how strictly. |
-| `test-strategy` | Test levels, coverage expectations, and test style. |
-| `security-baseline` | The threat model and the checks to apply. |
-| `docs-standard` | Audience, structure, and the writing standard. |
-| `spec-format` | How requirements and acceptance criteria are written. |
+| `civitas.engineering-principles` | The principles to follow, such as SOLID or simple design. |
+| `civitas.design-patterns` | The preferred patterns and the patterns to avoid. |
+| `civitas.architecture-decisions` | How decisions are recorded, such as ADRs. |
+| `civitas.delivery-process` | Branching, review, CI gates, and release. |
+| `civitas.review-criteria` | What a review checks and how strictly. |
+| `civitas.test-strategy` | Test levels, coverage expectations, and test style. |
+| `civitas.security-baseline` | The threat model and the checks to apply. |
+| `civitas.docs-standard` | Audience, structure, and the writing standard. |
+| `civitas.spec-format` | How requirements and acceptance criteria are written. |
 
 A concern used by only one persona stays in that persona until a second persona needs it.
 
@@ -141,14 +145,14 @@ A concern used by only one persona stays in that persona until a second persona 
 
 | Persona | Loads |
 | --- | --- |
-| `orchestrator`: splits a goal into tasks, dispatches subagents, and merges their results in one session | `delivery-process` |
-| `product-analyst`: turns a request into a spec with acceptance criteria | `spec-format` |
-| `software-architect`: module boundaries, dependencies, and patterns | `engineering-principles` `design-patterns` `architecture-decisions` |
-| `software-process-architect`: how a change moves from idea to release | `engineering-principles` `delivery-process` |
-| `test-engineer`: test strategy and the tests themselves | `test-strategy` |
-| `code-reviewer`: reviews a change against the chosen standards | `engineering-principles` `design-patterns` `review-criteria` |
-| `security-reviewer`: reviews a change for security defects | `security-baseline` |
-| `technical-writer`: documentation | `docs-standard` |
+| `orchestrator`: splits a goal into tasks, dispatches subagents, and merges their results in one session | `civitas.delivery-process` |
+| `product-analyst`: turns a request into a spec with acceptance criteria | `civitas.spec-format` |
+| `software-architect`: module boundaries, dependencies, and patterns | `civitas.engineering-principles` `civitas.design-patterns` `civitas.architecture-decisions` |
+| `software-process-architect`: how a change moves from idea to release | `civitas.engineering-principles` `civitas.delivery-process` |
+| `test-engineer`: test strategy and the tests themselves | `civitas.test-strategy` |
+| `code-reviewer`: reviews a change against the chosen standards | `civitas.engineering-principles` `civitas.design-patterns` `civitas.review-criteria` |
+| `security-reviewer`: reviews a change for security defects | `civitas.security-baseline` |
+| `technical-writer`: documentation | `civitas.docs-standard` |
 
 The `orchestrator` works within one session. Dispatching across sessions and projects is the
 cyberfleet Operator's job, and the persona says so in its Boundaries.
