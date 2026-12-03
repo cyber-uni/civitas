@@ -1,0 +1,56 @@
+{
+	"name": "@cyber-uni/civitas",
+	"version": "0.0.0",
+	"description": "A guild of detailed personas for agent-driven software development, commissioned into your repository as skills",
+	"keywords": [
+		"civitas",
+		"personas",
+		"guild",
+		"agent",
+		"skills",
+		"plugin",
+		"claude-code",
+		"codex",
+		"cursor",
+		"copilot"
+	],
+	"homepage": "https://github.com/cyber-uni/civitas#readme",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/cyber-uni/civitas.git",
+		"directory": "packages/civitas"
+	},
+	"license": "MIT",
+	"author": "unional <homawong@gmail.com>",
+	"type": "module",
+	"files": [
+		"skills",
+		"guild",
+		"references",
+		"plugin.json",
+		".claude-plugin",
+		".cursor-plugin",
+		".codex-plugin",
+		"CHANGELOG.md"
+	],
+	"scripts": {
+		"prepack": "node -e \"require('node:fs').copyFileSync('../../readme.md', 'readme.md')\"",
+		"test": "vitest run",
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@types/node": "^26.0.0",
+		"cyber-agentkit": "^2.16.0",
+		"diff": "^9.0.0",
+		"typescript": "^7.0.2",
+		"vitest": "^5.0.3",
+		"yaml": "^2.9.1"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	}
+}
