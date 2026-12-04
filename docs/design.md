@@ -101,7 +101,11 @@ Rules:
   `.agents/skills/<name>/` at the same scope instead and print a warning naming the folder
   written, the error code and blocked path, and that the harness may not load skills from
   `.agents/skills/`. Other errors fail. `--dry-run` shows the primary path. `roster`, `refit`,
-  and `decommission` find an automaton in either folder.
+  and `decommission` find an automaton in either folder. After a `refit` falls back, it removes
+  the earlier copy, moving it aside first so a blocked removal leaves it whole, and warns whether
+  that worked. When several automatons share a name in one scope and exactly one is in that
+  scope's `.agents/skills/`, `refit` and `decommission` act on that one and warn that each other
+  copy shadows it; otherwise the name is ambiguous.
 
 ## Persona format
 

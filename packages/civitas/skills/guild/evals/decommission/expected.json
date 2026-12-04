@@ -1,7 +1,7 @@
 {
 	"version": 2,
 	"skill": "guild",
-	"at": "2026-12-03T23:50:16.702Z",
+	"at": "2026-12-04T03:14:44.752Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
@@ -25,7 +25,7 @@
 		"C11"
 	],
 	"reported": {
-		"scripts": "sha256:97c170dba9bf0f46754a93a3c43a75a86ac9536075904828258d51692bae708e",
+		"scripts": "sha256:9a26894060f9b605ad14306936eaa175256fd419cad224f519845cdf734bc811",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from cyber-agentkit"
 	},
@@ -99,6 +99,50 @@
 				"case": "sha256:1022a6ab75341448040fc00fa81a3b466627bfe14b43a04cddc0e6fe17df771d",
 				"scope": "sha256:7e8aaa80438278f0923baf5ff8b79f0b79d4c660b18dfc371695f1b872cac65f"
 			}
+		},
+		"decommission-shadowed": {
+			"scope": "decommission",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C11": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 3,
+						"ran": 3
+					}
+				},
+				"C4": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 1,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1939,
+					"max": 0.0654
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.2224,
+					"max": 0.0779
+				}
+			},
+			"at": "2026-12-04T03:14:44.752Z",
+			"hashes": {
+				"case": "sha256:3d17bbef1ccc3bd5aa44b99bb1257e9124d7c76b486091ddd87be2a10b36c5b9",
+				"scope": "sha256:a5b42fa3575066a32043103833eab50d47c146df16a293d27b41d1c0e8e3e09a"
+			}
 		}
 	},
 	"inputs": {
@@ -107,6 +151,13 @@
 			"SKILL.md shared sections": "sha256:e6cbdc55307d68ba8e5b48405b4071e5b63f3912685fd69178c2ac9f5e57b252",
 			"SKILL.md router row for references/decommission.md": "sha256:1c0562b2002b202dab78fe6e11975ff70812ee2ee59b3bd80beedba3755a0981",
 			"references/decommission.md": "sha256:32240ea17d7d6f0ee050be0b211f4ff124183cd621d149e67229d1161c69d94f",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		},
+		"sha256:a5b42fa3575066a32043103833eab50d47c146df16a293d27b41d1c0e8e3e09a": {
+			"SKILL.md front matter": "sha256:2db9670efddde6bc7d332101b49f1c7ddfc7f33e18271e99fa874b38fdb37b6c",
+			"SKILL.md shared sections": "sha256:e6cbdc55307d68ba8e5b48405b4071e5b63f3912685fd69178c2ac9f5e57b252",
+			"SKILL.md router row for references/decommission.md": "sha256:1c0562b2002b202dab78fe6e11975ff70812ee2ee59b3bd80beedba3755a0981",
+			"references/decommission.md": "sha256:d8e4d5256f9d070b7d4e4b0313f5b2c79abbd73323363c8086e0ab45ed73b523",
 			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 		}
 	}

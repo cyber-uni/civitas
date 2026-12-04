@@ -3,5 +3,4 @@ outcome:
     prompt: Our test suite is flaky and nobody decides what to test at the unit,
       integration, or end-to-end level. Which persona from the civitas guild
       should take that on? Don't commission anything yet.
-    files: files/recommend-flaky-tests
     criteria: [C5, C3]

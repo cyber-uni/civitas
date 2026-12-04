@@ -1,10 +1,11 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { createTwoFilesPatch } from 'diff'
 import {
 	type Automaton,
 	type AutomatonFile,
 	assertAutomatonName,
+	type FoundAutomaton,
 	findAutomaton,
 	findAutomatons,
 	renderAutomaton,
@@ -232,11 +233,13 @@ export function refit(ctx: Context, name: string, options: { scope?: Scope; dryR
 		)
 		.join('')
 	let written: { dir: string; notice?: string } = { dir: automaton.dir }
+	let leftover: string | undefined
 	if (!options.dryRun && diff) {
 		written = writeWithFallback(ctx, automaton.scope, automaton.dir, (target) => {
 			if (target === automaton.dir) for (const path of removed) rmSync(join(target, path))
 			writeFiles(target, files)
 		})
+		if (written.notice) leftover = removeLeftover(automaton.dir)
 	}
 	return {
 		name: automaton.name,
@@ -252,11 +255,40 @@ export function refit(ctx: Context, name: string, options: { scope?: Scope; dryR
 		written: !options.dryRun && diff !== '',
 		warnings: [
 			...sectionWarnings(persona),
-			...(written.notice
-				? [`${written.notice} The earlier copy at ${automaton.dir} is unchanged: remove it or it will shadow this one.`]
-				: []),
+			...(written.notice ? [`${written.notice} ${leftover}`] : []),
+			...shadowWarnings(automaton),
 		],
 	}
+}
+
+/**
+ * Remove the copy a fallen-back refit left behind, and say whether that worked. It moves the folder
+ * aside first, so a blocked parent folder (the usual sandbox case) leaves the copy whole; if the
+ * removal then fails, it moves the folder back.
+ */
+function removeLeftover(dir: string) {
+	const aside = `${dir}.civitas-removing`
+	try {
+		renameSync(dir, aside)
+		try {
+			rmSync(aside, { recursive: true })
+		} catch (error) {
+			renameSync(aside, dir)
+			throw error
+		}
+		return `It removed the earlier copy at ${dir}.`
+	} catch (error) {
+		const code = (error as NodeJS.ErrnoException).code ?? 'an error'
+		return `It could not remove the earlier copy at ${dir} (${code}): refit and decommission act on the new copy, but a harness reading ${dirname(dir)} still loads the old one until you remove it.`
+	}
+}
+
+/** Say which stale copies of an automaton a lookup passed over, since a harness may still load them. */
+function shadowWarnings(automaton: FoundAutomaton) {
+	return automaton.shadowed.map(
+		(dir) =>
+			`${dir} shadows ${automaton.dir}: it is an older copy a blocked write could not change or remove, and a harness reading its folder loads it instead; remove it.`,
+	)
 }
 
 // ── decommission ────────────────────────────────────────────────────────────
@@ -280,5 +312,6 @@ export function decommission(ctx: Context, name: string, options: { scope?: Scop
 		persona: automaton.persona,
 		files: files.sort(),
 		removed: !options.dryRun,
+		warnings: shadowWarnings(automaton),
 	}
 }

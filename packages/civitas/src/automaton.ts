@@ -1,9 +1,9 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { CivitasError } from './errors.js'
 import { joinFrontmatter, splitFrontmatter } from './frontmatter.js'
 import type { Persona } from './guild.js'
-import { allSkillsFolders, type Place, type Scope } from './placement.js'
+import { allSkillsFolders, openSkillsFolder, type Place, type Scope } from './placement.js'
 import { standardDefault } from './standards.js'
 
 /** One file of an automaton, relative to its folder. */
@@ -134,8 +134,19 @@ export function findAutomatons(place: Place): Automaton[] {
 	return found
 }
 
-/** The one automaton by a name, in the given scope or either. Throws when none or more than one matches. */
-export function findAutomaton(place: Place, name: string, scope?: Scope): Automaton {
+/** An automaton found by name, with the other copies of that name it was chosen over. */
+export interface FoundAutomaton extends Automaton {
+	/** Folders of other automatons with this name in the same scope, which a harness may load instead. */
+	readonly shadowed: readonly string[]
+}
+
+/**
+ * The one automaton by a name, in the given scope or either. Throws when none matches, or when more
+ * than one does. When every match is in one scope and exactly one of them is in that scope's
+ * `.agents/skills/`, that one is chosen: it is the copy a write wrote when the harness's own folder
+ * was blocked, so the others are stale copies the write could not change or remove.
+ */
+export function findAutomaton(place: Place, name: string, scope?: Scope): FoundAutomaton {
 	const matches = findAutomatons(place).filter((a) => a.name === name && (!scope || a.scope === scope))
 	if (matches.length === 0) {
 		throw new CivitasError(
@@ -143,11 +154,19 @@ export function findAutomaton(place: Place, name: string, scope?: Scope): Automa
 			`no automaton ${name}${scope ? ` in the ${scope} scope` : ''} (run \`roster\` to see them)`,
 		)
 	}
-	if (matches.length > 1) {
-		throw new CivitasError(
-			'automaton-ambiguous',
-			`${matches.length} automatons are named ${name}: ${matches.map((a) => a.dir).join(', ')}; pass --scope repo or --scope user`,
-		)
+	const [first] = matches as [Automaton, ...Automaton[]]
+	if (matches.length === 1) return { ...first, shadowed: [] }
+	const oneScope = matches.every((a) => a.scope === first.scope)
+	if (oneScope) {
+		const open = resolve(openSkillsFolder(place, first.scope))
+		const fallbacks = matches.filter((a) => resolve(dirname(a.dir)) === open)
+		if (fallbacks.length === 1) {
+			const chosen = fallbacks[0] as Automaton
+			return { ...chosen, shadowed: matches.filter((a) => a !== chosen).map((a) => a.dir) }
+		}
 	}
-	return matches[0] as Automaton
+	throw new CivitasError(
+		'automaton-ambiguous',
+		`${matches.length} automatons are named ${name}: ${matches.map((a) => a.dir).join(', ')}; ${oneScope ? 'remove all but one of these folders' : 'pass --scope repo or --scope user'}`,
+	)
 }

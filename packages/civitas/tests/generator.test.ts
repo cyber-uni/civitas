@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { parse } from 'yaml'
+import { findAutomaton } from '../src/automaton.js'
 import { type Io, main } from '../src/cli.js'
 import {
 	type Context,
@@ -14,6 +15,7 @@ import {
 	roster,
 	writeWithFallback,
 } from '../src/commands.js'
+import { allSkillsFolders } from '../src/placement.js'
 
 const fixturePlugin = join(import.meta.dirname, 'fixtures', 'plugin')
 const claudeEnv = { CLAUDECODE: '1', CLAUDE_CODE_SESSION_ID: 'test' }
@@ -429,6 +431,62 @@ describe('sandbox fallback', () => {
 		} finally {
 			chmodSync(created.dir, 0o755)
 		}
+	})
+
+	/** Commission code-reviewer in .claude/skills, bump its persona, and make the old copy's SKILL.md unwritable. */
+	function staleCopy(lockFolder: boolean) {
+		const env = { ...ctx, env: claudeEnv }
+		const created = commission(env, 'code-reviewer')
+		const file = join(ctx.pluginRoot, 'guild', 'code-reviewer', 'persona.md')
+		writeFileSync(file, readFileSync(file, 'utf8').replace('version: 1.0.0', 'version: 1.1.0'))
+		chmodSync(join(created.dir, 'SKILL.md'), 0o444)
+		if (lockFolder) chmodSync(created.dir, 0o555)
+		return { env, old: created.dir, fallback: join(ctx.repoRoot, '.agents', 'skills', 'code-reviewer') }
+	}
+
+	blocked('refit removes the old copy after falling back when it can', () => {
+		const { env, old, fallback } = staleCopy(false)
+		const refitted = refit(env, 'code-reviewer')
+		expect(refitted.dir).toBe(fallback)
+		expect(existsSync(old)).toBe(false)
+		expect(refitted.warnings.join('\n')).toContain(`removed the earlier copy at ${old}`)
+		expect(refit(env, 'code-reviewer').diff).toBe('')
+		expect(decommission(env, 'code-reviewer').dir).toBe(fallback)
+	})
+
+	blocked('when the old copy cannot be removed, refit and decommission act on the fallback copy', () => {
+		const { env, old, fallback } = staleCopy(true)
+		try {
+			const refitted = refit(env, 'code-reviewer')
+			expect(refitted.dir).toBe(fallback)
+			expect(existsSync(old)).toBe(true)
+			expect(refitted.warnings.join('\n')).toContain(`could not remove the earlier copy at ${old}`)
+
+			const again = refit(env, 'code-reviewer')
+			expect(again.dir).toBe(fallback)
+			expect(again.diff).toBe('')
+			expect(again.warnings.join('\n')).toContain(`${old} shadows`)
+
+			const dry = cli(['decommission', 'code-reviewer', '--dry-run'], { env: claudeEnv })
+			expect(dry.code).toBe(0)
+			expect(dry.out).toContain(`folder: ${fallback}`)
+			expect(dry.err).toContain(`warning: ${old}`)
+			const removed = decommission(env, 'code-reviewer')
+			expect(removed.dir).toBe(fallback)
+			expect(removed.warnings.join('\n')).toContain(old)
+			expect(findAutomaton(env, 'code-reviewer').dir).toBe(old)
+		} finally {
+			chmodSync(old, 0o755)
+		}
+	})
+
+	it('still reports two copies outside .agents/skills as ambiguous', () => {
+		const env = { ...ctx, env: claudeEnv }
+		const created = commission(env, 'code-reviewer')
+		const other = allSkillsFolders(ctx, 'repo').find((f) => !f.includes('.claude') && !f.includes('.agents'))
+		if (!other) throw new Error('no third skills folder')
+		cpSync(created.dir, join(other, 'code-reviewer'), { recursive: true })
+		expect(() => refit(env, 'code-reviewer')).toThrow(/2 automatons are named code-reviewer/)
 	})
 
 	it('falls back only on permission-style errors', () => {

@@ -167,6 +167,7 @@ function run(argv: string[], io: Io) {
 		}
 		case 'decommission': {
 			const result = decommission(ctx, arg(positionals, 1, 'automaton name'), { ...(scope && { scope }), dryRun })
+			for (const w of result.warnings) io.err(`warning: ${w}\n`)
 			print(
 				result,
 				[

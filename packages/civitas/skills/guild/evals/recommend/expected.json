@@ -1,7 +1,7 @@
 {
 	"version": 2,
 	"skill": "guild",
-	"at": "2026-12-03T23:50:16.702Z",
+	"at": "2026-12-04T03:14:44.752Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
@@ -25,7 +25,7 @@
 		"C11"
 	],
 	"reported": {
-		"scripts": "sha256:97c170dba9bf0f46754a93a3c43a75a86ac9536075904828258d51692bae708e",
+		"scripts": "sha256:9a26894060f9b605ad14306936eaa175256fd419cad224f519845cdf734bc811",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from cyber-agentkit"
 	},
