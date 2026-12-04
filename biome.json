@@ -9,7 +9,8 @@
 			"!**/.claude/settings.local.json",
 			"!packages/civitas/skills/*/scripts/*.mjs",
 			"!**/evals/**/expected.json",
-			"!.agents/skill-design"
+			"!.agents/skill-design",
+			"!.agents/cyberlegion"
 		]
 	}
 }
