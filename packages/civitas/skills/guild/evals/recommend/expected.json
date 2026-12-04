@@ -41,7 +41,7 @@
 					"passed": 3,
 					"ran": 3,
 					"baseline": {
-						"passed": 2,
+						"passed": 3,
 						"ran": 3
 					}
 				},
@@ -59,18 +59,18 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.2288,
-					"max": 0.0769
+					"total": 0.2265,
+					"max": 0.0756
 				},
 				"baseline": {
 					"runs": 3,
-					"total": 0.2274,
-					"max": 0.0902
+					"total": 0.2436,
+					"max": 0.0929
 				}
 			},
-			"at": "2026-12-03T23:50:16.702Z",
+			"at": "2026-12-04T03:14:44.752Z",
 			"hashes": {
-				"case": "sha256:6fd70db32d79f1ecc64ec38518d2b65df12667fbb597a34620759dd8cbb50215",
+				"case": "sha256:d5b947dc51a47e54a46829a9077b12c40b35cbd8f6ebda378907482b929d6c64",
 				"scope": "sha256:eba07058e948506acf369ab41d9d459a7716d858fd084ca03bec0c2103bd8029"
 			}
 		}
