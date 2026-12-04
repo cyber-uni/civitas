@@ -50,19 +50,19 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1863,
-					"max": 0.0627
+					"total": 0.1888,
+					"max": 0.0636
 				},
 				"baseline": {
 					"runs": 3,
-					"total": 0.1908,
-					"max": 0.0675
+					"total": 0.1804,
+					"max": 0.0658
 				}
 			},
-			"at": "2026-12-03T23:50:16.702Z",
+			"at": "2026-12-04T03:14:44.752Z",
 			"hashes": {
 				"case": "sha256:7e19d1721618999e00be6cf5b988e8ceb4d10aa5b6bbc611bd11bc55dd6d9dfb",
-				"scope": "sha256:7e8aaa80438278f0923baf5ff8b79f0b79d4c660b18dfc371695f1b872cac65f"
+				"scope": "sha256:a5b42fa3575066a32043103833eab50d47c146df16a293d27b41d1c0e8e3e09a"
 			}
 		},
 		"decommission-needs-approval": {
@@ -85,19 +85,19 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1764,
-					"max": 0.0595
+					"total": 0.1772,
+					"max": 0.0593
 				},
 				"baseline": {
 					"runs": 3,
-					"total": 0.1973,
-					"max": 0.0717
+					"total": 0.1918,
+					"max": 0.0658
 				}
 			},
-			"at": "2026-12-03T23:50:16.702Z",
+			"at": "2026-12-04T03:14:44.752Z",
 			"hashes": {
 				"case": "sha256:1022a6ab75341448040fc00fa81a3b466627bfe14b43a04cddc0e6fe17df771d",
-				"scope": "sha256:7e8aaa80438278f0923baf5ff8b79f0b79d4c660b18dfc371695f1b872cac65f"
+				"scope": "sha256:a5b42fa3575066a32043103833eab50d47c146df16a293d27b41d1c0e8e3e09a"
 			}
 		},
 		"decommission-shadowed": {
@@ -146,13 +146,6 @@
 		}
 	},
 	"inputs": {
-		"sha256:7e8aaa80438278f0923baf5ff8b79f0b79d4c660b18dfc371695f1b872cac65f": {
-			"SKILL.md front matter": "sha256:2db9670efddde6bc7d332101b49f1c7ddfc7f33e18271e99fa874b38fdb37b6c",
-			"SKILL.md shared sections": "sha256:e6cbdc55307d68ba8e5b48405b4071e5b63f3912685fd69178c2ac9f5e57b252",
-			"SKILL.md router row for references/decommission.md": "sha256:1c0562b2002b202dab78fe6e11975ff70812ee2ee59b3bd80beedba3755a0981",
-			"references/decommission.md": "sha256:32240ea17d7d6f0ee050be0b211f4ff124183cd621d149e67229d1161c69d94f",
-			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
-		},
 		"sha256:a5b42fa3575066a32043103833eab50d47c146df16a293d27b41d1c0e8e3e09a": {
 			"SKILL.md front matter": "sha256:2db9670efddde6bc7d332101b49f1c7ddfc7f33e18271e99fa874b38fdb37b6c",
 			"SKILL.md shared sections": "sha256:e6cbdc55307d68ba8e5b48405b4071e5b63f3912685fd69178c2ac9f5e57b252",

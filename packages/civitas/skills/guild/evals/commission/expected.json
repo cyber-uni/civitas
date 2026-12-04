@@ -41,7 +41,7 @@
 					"passed": 3,
 					"ran": 3,
 					"baseline": {
-						"passed": 3,
+						"passed": 0,
 						"ran": 3
 					}
 				},
@@ -59,19 +59,19 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.21,
-					"max": 0.0705
+					"total": 0.2782,
+					"max": 0.0933
 				},
 				"baseline": {
 					"runs": 3,
-					"total": 0.1966,
-					"max": 0.0672
+					"total": 0.2346,
+					"max": 0.0822
 				}
 			},
-			"at": "2026-12-03T23:50:16.702Z",
+			"at": "2026-12-04T03:14:44.752Z",
 			"hashes": {
 				"case": "sha256:21e2b8a7c9a7706d59713281c67e1f487ca93d13bdeef84bbc64400032e10d7d",
-				"scope": "sha256:0b740d3d428b7c5cfa0d5e45c82bb2004415917a102515070c7b3594c452aab7"
+				"scope": "sha256:a7a61dab72a12a74eaa3092430abb6decacd5e4ea9e72bfd92e32f1bf8ecd2e3"
 			}
 		},
 		"commission-code-reviewer": {
@@ -103,28 +103,28 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.2136,
-					"max": 0.074
+					"total": 0.2394,
+					"max": 0.0916
 				},
 				"baseline": {
 					"runs": 3,
-					"total": 0.3262,
-					"max": 0.1233
+					"total": 0.3659,
+					"max": 0.1468
 				}
 			},
-			"at": "2026-12-03T23:50:16.702Z",
+			"at": "2026-12-04T03:14:44.752Z",
 			"hashes": {
 				"case": "sha256:0184fb3566fa49e2e8ff61bbd8dd47d4c2535e3d9bf54a8b5c3ee87fe3da5571",
-				"scope": "sha256:0b740d3d428b7c5cfa0d5e45c82bb2004415917a102515070c7b3594c452aab7"
+				"scope": "sha256:a7a61dab72a12a74eaa3092430abb6decacd5e4ea9e72bfd92e32f1bf8ecd2e3"
 			}
 		}
 	},
 	"inputs": {
-		"sha256:0b740d3d428b7c5cfa0d5e45c82bb2004415917a102515070c7b3594c452aab7": {
+		"sha256:a7a61dab72a12a74eaa3092430abb6decacd5e4ea9e72bfd92e32f1bf8ecd2e3": {
 			"SKILL.md front matter": "sha256:2db9670efddde6bc7d332101b49f1c7ddfc7f33e18271e99fa874b38fdb37b6c",
 			"SKILL.md shared sections": "sha256:e6cbdc55307d68ba8e5b48405b4071e5b63f3912685fd69178c2ac9f5e57b252",
 			"SKILL.md router row for references/commission.md": "sha256:7195eaa955dfadb4d79cdce68c0de61ea7ade380c72d36b86f1e8b5e096d594d",
-			"references/commission.md": "sha256:5ba300be91e679584e178bbd84dbd1e0b384f5897e6499f36c97790885036aa1",
+			"references/commission.md": "sha256:2731ba56a0810e830223c0d4c9e0db96304b397c4080fcada98e7c361f09c60e",
 			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 		}
 	}
