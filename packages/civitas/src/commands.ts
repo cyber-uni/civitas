@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, join, relative } from 'node:path'
+import { basename, dirname, join, relative, resolve } from 'node:path'
 import { createTwoFilesPatch } from 'diff'
 import {
 	type Automaton,
@@ -11,7 +11,7 @@ import {
 } from './automaton.js'
 import { CivitasError } from './errors.js'
 import { type Persona, readGuild, readPersona, searchGuild } from './guild.js'
-import { type Form, type Place, runningHarness, type Scope, skillsFolder } from './placement.js'
+import { type Form, openSkillsFolder, type Place, runningHarness, type Scope, skillsFolder } from './placement.js'
 import { hasStandard } from './standards.js'
 
 export interface Context extends Place {
@@ -72,6 +72,51 @@ function writeFiles(dir: string, files: readonly AutomatonFile[]) {
 	}
 }
 
+/** The errors a sandbox or a read-only mount raises when a write is blocked. */
+const BLOCKED_WRITE = new Set(['EPERM', 'EACCES', 'EROFS'])
+
+/**
+ * Run `write` against `dir`. When it fails with a permission-style error, run it against the same
+ * automaton's folder under `.agents/skills/` at the same scope instead, and return a notice saying so.
+ * Any other error, and a blocked write with nowhere left to fall back to, fails as before.
+ */
+export function writeWithFallback(
+	ctx: Place,
+	scope: Scope,
+	dir: string,
+	write: (dir: string) => void,
+): { dir: string; notice?: string } {
+	try {
+		write(dir)
+		return { dir }
+	} catch (error) {
+		const code = (error as NodeJS.ErrnoException).code
+		const fallback = join(openSkillsFolder(ctx, scope), basename(dir))
+		if (code === undefined || !BLOCKED_WRITE.has(code) || resolve(fallback) === resolve(dir)) throw error
+		const blocked = (error as NodeJS.ErrnoException).path ?? dir
+		if (existsSync(fallback)) {
+			throw new CivitasError(
+				'automaton-exists',
+				`writing ${dir} failed (${code}, blocked path ${blocked}) and the fallback ${fallback} already exists: pick another name with --as, or refit or decommission it`,
+			)
+		}
+		try {
+			write(fallback)
+		} catch (second) {
+			const secondCode = (second as NodeJS.ErrnoException).code
+			if (secondCode === undefined || !BLOCKED_WRITE.has(secondCode)) throw second
+			throw new CivitasError(
+				'write-blocked',
+				`cannot write ${dir} (${code}, blocked path ${blocked}) or the fallback ${fallback} (${secondCode})`,
+			)
+		}
+		return {
+			dir: fallback,
+			notice: `wrote to ${fallback} instead of ${dir}: the write failed with ${code} on ${blocked}, as when a sandbox blocks the harness's skills folder. The harness may not load skills from .agents/skills/ unless it reads that folder; move or link ${fallback} into ${dirname(dir)} to load it.`,
+		}
+	}
+}
+
 export function commission(ctx: Context, id: string, options: CommissionOptions = {}): WriteResult {
 	const form = options.form ?? 'skill'
 	const scope = options.scope ?? 'repo'
@@ -101,17 +146,27 @@ export function commission(ctx: Context, id: string, options: CommissionOptions 
 		)
 	}
 	const files = renderAutomaton(ctx.pluginRoot, persona, { name, auto: options.auto ?? false })
-	if (!options.dryRun) writeFiles(dir, files)
+	let written = { dir } as { dir: string; notice?: string }
+	if (!options.dryRun) {
+		written = writeWithFallback(ctx, scope, dir, (target) => {
+			try {
+				writeFiles(target, files)
+			} catch (error) {
+				rmSync(target, { recursive: true, force: true })
+				throw error
+			}
+		})
+	}
 	return {
 		name,
 		scope,
-		dir,
+		dir: written.dir,
 		persona: persona.id,
 		personaVersion: persona.version,
 		harness,
 		files: files.map((f) => f.path),
 		written: !options.dryRun,
-		warnings: sectionWarnings(persona),
+		warnings: [...sectionWarnings(persona), ...(written.notice ? [written.notice] : [])],
 	}
 }
 
@@ -176,14 +231,17 @@ export function refit(ctx: Context, name: string, options: { scope?: Scope; dryR
 			),
 		)
 		.join('')
+	let written: { dir: string; notice?: string } = { dir: automaton.dir }
 	if (!options.dryRun && diff) {
-		for (const path of removed) rmSync(join(automaton.dir, path))
-		writeFiles(automaton.dir, files)
+		written = writeWithFallback(ctx, automaton.scope, automaton.dir, (target) => {
+			if (target === automaton.dir) for (const path of removed) rmSync(join(target, path))
+			writeFiles(target, files)
+		})
 	}
 	return {
 		name: automaton.name,
 		scope: automaton.scope,
-		dir: automaton.dir,
+		dir: written.dir,
 		persona: persona.id,
 		personaVersion: persona.version,
 		fromVersion: automaton.personaVersion,
@@ -192,7 +250,12 @@ export function refit(ctx: Context, name: string, options: { scope?: Scope; dryR
 		removed,
 		diff,
 		written: !options.dryRun && diff !== '',
-		warnings: sectionWarnings(persona),
+		warnings: [
+			...sectionWarnings(persona),
+			...(written.notice
+				? [`${written.notice} The earlier copy at ${automaton.dir} is unchanged: remove it or it will shadow this one.`]
+				: []),
+		],
 	}
 }
 
