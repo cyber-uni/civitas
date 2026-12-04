@@ -11,4 +11,6 @@
    folder the automaton lives in. When a warning says the write was blocked and it wrote to `.agents/skills/`
    instead, tell the user in substance what it said: which folder it wrote to, why (the error and the blocked path),
    that the harness may not load skills from `.agents/skills/` unless it reads that folder or the user moves or links
-   it, and that the earlier copy is unchanged and shadows the new one until the user removes it.
+   it, and what became of the earlier copy: removed, or left in place because removing it was blocked too. A copy
+   left in place is what the harness loads from its own folder until the user removes it; later `refit` and
+   `decommission` runs act on the new copy and warn about the old one.
