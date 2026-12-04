@@ -1,6 +1,6 @@
 {
 	"name": "civitas",
-	"version": "0.1.2",
+	"version": "0.1.3",
 	"description": "A guild of detailed personas for agent-driven software development, commissioned into your repository as skills",
 	"author": {
 		"name": "unional"
