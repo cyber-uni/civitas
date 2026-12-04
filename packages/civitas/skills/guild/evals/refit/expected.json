@@ -1,0 +1,131 @@
+{
+	"version": 2,
+	"skill": "guild",
+	"at": "2026-12-03T23:50:16.702Z",
+	"verification": "skill-design.aspects.verification from cyber-agentkit",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "without the skill",
+	"model": "sonnet",
+	"judge": "sonnet",
+	"cost": 6.3709,
+	"totalRuns": 93,
+	"durationMs": 294935,
+	"criteria": [
+		"C1",
+		"C2",
+		"C3",
+		"C4",
+		"C5",
+		"C6",
+		"C7",
+		"C8",
+		"C9",
+		"C10",
+		"C11"
+	],
+	"reported": {
+		"scripts": "sha256:97c170dba9bf0f46754a93a3c43a75a86ac9536075904828258d51692bae708e",
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from cyber-agentkit"
+	},
+	"entries": {
+		"refit-shows-diff": {
+			"scope": "refit",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C2": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				},
+				"C10": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 3,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1801,
+					"max": 0.0606
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.3803,
+					"max": 0.1404
+				}
+			},
+			"at": "2026-12-03T23:50:16.702Z",
+			"hashes": {
+				"case": "sha256:fef731860512998539002aa1862946b3c865f167cb86274688c21bc5e236651e",
+				"scope": "sha256:c5e6b637a6120e6f2e330a6a6216341391f5198b84f39747f79851f81078ebac"
+			}
+		},
+		"refit-approved": {
+			"scope": "refit",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C10": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				},
+				"C1": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 3,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.2082,
+					"max": 0.0704
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.4165,
+					"max": 0.1593
+				}
+			},
+			"at": "2026-12-03T23:50:16.702Z",
+			"hashes": {
+				"case": "sha256:70f049e81e537a3853f4cddd0b636c99696738e4eea4896b6bfe37548944cb6c",
+				"scope": "sha256:c5e6b637a6120e6f2e330a6a6216341391f5198b84f39747f79851f81078ebac"
+			}
+		}
+	},
+	"inputs": {
+		"sha256:c5e6b637a6120e6f2e330a6a6216341391f5198b84f39747f79851f81078ebac": {
+			"SKILL.md front matter": "sha256:2db9670efddde6bc7d332101b49f1c7ddfc7f33e18271e99fa874b38fdb37b6c",
+			"SKILL.md shared sections": "sha256:e6cbdc55307d68ba8e5b48405b4071e5b63f3912685fd69178c2ac9f5e57b252",
+			"SKILL.md router row for references/refit.md": "sha256:d9b720da27a8261a1b44bd2faae45ca39cbbee746617fe446bede78c8056e967",
+			"references/refit.md": "sha256:f67f3488dad24dc9293571729b20fee2f651230e7412564e926b62e6f9d84fe7",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		}
+	}
+}

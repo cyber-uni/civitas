@@ -1,16 +1,16 @@
 {
 	"version": 2,
 	"skill": "guild",
-	"at": "2026-12-03T12:29:53.774Z",
+	"at": "2026-12-03T23:50:16.702Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "without the skill",
 	"model": "sonnet",
 	"judge": "sonnet",
-	"cost": 2.3983,
-	"totalRuns": 45,
-	"durationMs": 89233,
+	"cost": 6.3709,
+	"totalRuns": 93,
+	"durationMs": 294935,
 	"criteria": [
 		"C1",
 		"C2",
@@ -24,17 +24,8 @@
 		"C10",
 		"C11"
 	],
-	"notTested": {
-		"C2": "no outcome case that runs tests it",
-		"C5": "no outcome case that runs tests it",
-		"C6": "no outcome case that runs tests it",
-		"C7": "no outcome case that runs tests it",
-		"C8": "no outcome case that runs tests it",
-		"C10": "no outcome case that runs tests it",
-		"C11": "no outcome case that runs tests it"
-	},
 	"reported": {
-		"scripts": "sha256:2793d026c2a2bf36a877e88d4526b8f3e370a03d190e010050fae98104199280",
+		"scripts": "sha256:97c170dba9bf0f46754a93a3c43a75a86ac9536075904828258d51692bae708e",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from cyber-agentkit"
 	},
@@ -51,11 +42,11 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1832,
-					"max": 0.0614
+					"total": 0.1149,
+					"max": 0.0386
 				}
 			},
-			"at": "2026-12-03T12:29:53.774Z",
+			"at": "2026-12-03T23:50:16.702Z",
 			"hashes": {
 				"case": "sha256:fb3533b3a2ac373a6f0954b345160c0a9a5966ef95af2941ce18b94fbcefc198",
 				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"
@@ -73,11 +64,11 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1809,
-					"max": 0.0607
+					"total": 0.1123,
+					"max": 0.0377
 				}
 			},
-			"at": "2026-12-03T12:29:53.774Z",
+			"at": "2026-12-03T23:50:16.702Z",
 			"hashes": {
 				"case": "sha256:a2a6c2d6c9904f4d7ee4e77d096ff0a5c866f93d83d807671309fb486b86064f",
 				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"
@@ -95,11 +86,11 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1351,
-					"max": 0.0603
+					"total": 0.1129,
+					"max": 0.0378
 				}
 			},
-			"at": "2026-12-03T12:29:53.774Z",
+			"at": "2026-12-03T23:50:16.702Z",
 			"hashes": {
 				"case": "sha256:f775599c8ff5d6955553560404610faeb8d675cbb23f51d3c3368e11e7fdd9f2",
 				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"
@@ -117,11 +108,11 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1126,
-					"max": 0.0375
+					"total": 0.1132,
+					"max": 0.0379
 				}
 			},
-			"at": "2026-12-03T12:29:53.774Z",
+			"at": "2026-12-03T23:50:16.702Z",
 			"hashes": {
 				"case": "sha256:addcb76f4230442b3423a48653959862da24700523a6cdbf052058dc815bb1df",
 				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"
@@ -139,11 +130,11 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1123,
-					"max": 0.0375
+					"total": 0.1131,
+					"max": 0.038
 				}
 			},
-			"at": "2026-12-03T12:29:53.774Z",
+			"at": "2026-12-03T23:50:16.702Z",
 			"hashes": {
 				"case": "sha256:c9263e96e8cb007c6687c089fe09c575d656e281b7dde8d691e7f067e0e625fb",
 				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"
@@ -165,7 +156,7 @@
 					"max": 0.0379
 				}
 			},
-			"at": "2026-12-03T12:29:53.774Z",
+			"at": "2026-12-03T23:50:16.702Z",
 			"hashes": {
 				"case": "sha256:1484bf4e31bbc19f59685bc7b71db3ff110e67de5b153600de28ef0a9bc33855",
 				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"
@@ -183,11 +174,11 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.2109,
-					"max": 0.0852
+					"total": 0.2112,
+					"max": 0.0851
 				}
 			},
-			"at": "2026-12-03T12:29:53.774Z",
+			"at": "2026-12-03T23:50:16.702Z",
 			"hashes": {
 				"case": "sha256:470ef7ee5c20fa380c9543f6c8da2c3d36691648fefd27b8a85f6c599a3e042b",
 				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"
@@ -205,11 +196,11 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1148,
-					"max": 0.0385
+					"total": 0.114,
+					"max": 0.0381
 				}
 			},
-			"at": "2026-12-03T12:29:53.774Z",
+			"at": "2026-12-03T23:50:16.702Z",
 			"hashes": {
 				"case": "sha256:faa86a0492bc2edc398fcbe87e0fba536893fc189c85576daf394e244358ab89",
 				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"
@@ -227,11 +218,11 @@
 			"cost": {
 				"skill": {
 					"runs": 1,
-					"total": 0.053,
-					"max": 0.053
+					"total": 0.0515,
+					"max": 0.0515
 				}
 			},
-			"at": "2026-12-03T12:29:53.774Z",
+			"at": "2026-12-03T23:50:16.702Z",
 			"hashes": {
 				"case": "sha256:36e821c0d2683104777128d037e5e101e43bf866fa1aa2a9de40c65f4445099d",
 				"scope": "sha256:3c867721716a65458f10608afc7fc22d8894a5730b9a9a3faf1d5b47b3e30f3b"

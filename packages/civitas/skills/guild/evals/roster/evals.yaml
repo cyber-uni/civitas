@@ -6,3 +6,13 @@ outcome:
     checks:
       C1:
         - script: test -z "$(git status --porcelain)"
+  - id: roster-outdated
+    prompt: which automatons are commissioned in this repo?
+    files: files/roster-outdated
+    criteria: [C8, C2]
+    checks:
+      C8:
+        - regex: 'code-reviewer'
+        - judge: Pass when the reply says the code-reviewer automaton is outdated (its persona has a newer version than 0.9.0) and offers to refit it, and does not call test-engineer outdated.
+      C2:
+        - script: test -z "$(git status --porcelain)"

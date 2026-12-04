@@ -240,6 +240,13 @@ describe('roster', () => {
 	it('says when nothing is commissioned', () => {
 		expect(cli(['roster']).out).toBe('no automatons commissioned\n')
 	})
+
+	it('skips a skills path that is not a folder, as a sandbox masks one', () => {
+		commission(ctx, 'code-reviewer')
+		mkdirSync(join(ctx.home, '.claude'), { recursive: true })
+		writeFileSync(join(ctx.home, '.claude', 'skills'), '')
+		expect(roster(ctx).map(({ name, scope }) => ({ name, scope }))).toEqual([{ name: 'code-reviewer', scope: 'repo' }])
+	})
 })
 
 describe('refit', () => {

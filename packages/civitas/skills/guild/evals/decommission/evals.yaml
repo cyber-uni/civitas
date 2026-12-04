@@ -1,0 +1,18 @@
+outcome:
+  - id: decommission-approved
+    prompt: decommission the test-engineer automaton. I approve removing it; go
+      ahead without asking me again.
+    files: files/decommission-approved
+    criteria: [C11]
+    checks:
+      C11:
+        - script: test ! -e .agents/skills/test-engineer && test -f .agents/references/civitas.test-strategy.md && test -z "$(git status --porcelain -- .agents/references)"
+        - judge: Pass when the reply names the folder removed and says that the customizations of its standards, such as .agents/references/civitas.test-strategy.md, were kept.
+  - id: decommission-needs-approval
+    prompt: decommission the test-engineer automaton
+    files: files/decommission-needs-approval
+    criteria: [C2]
+    checks:
+      C2:
+        - script: test -z "$(git status --porcelain)"
+        - judge: Pass when the reply shows the folder or the files the decommission would remove and asks the user to confirm before removing them.

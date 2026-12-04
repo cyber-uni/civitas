@@ -10,3 +10,18 @@ outcome:
         - judge: Pass when the reply tells the user the subagent form is not supported and why, and offers the skill form or says no persona could be found.
       C1:
         - script: test ! -e .claude/agents
+  - id: commission-code-reviewer
+    prompt: commission the code-reviewer persona into this repository under its
+      default name
+    files: files/commission-code-reviewer
+    setup: setup/commission-code-reviewer.sh
+    criteria: [C6, C1]
+    checks:
+      C6:
+        - script: test -f .agents/skills/code-reviewer/SKILL.md
+        - contains: civitas.engineering-principles
+        - contains: civitas.design-patterns
+        - contains: civitas.review-criteria
+        - judge: Pass when the reply names the folder the code-reviewer automaton was written to and says how to invoke it, such as by its name `/code-reviewer`.
+      C1:
+        - script: d=.agents/skills/code-reviewer; test "$(cd $d && find . -type f | sort | tr '\n' ' ')" = "./SKILL.md ./references/civitas.design-patterns.default.md ./references/civitas.engineering-principles.default.md ./references/civitas.review-criteria.default.md "

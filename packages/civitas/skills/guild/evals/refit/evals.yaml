@@ -1,0 +1,25 @@
+outcome:
+  - id: refit-shows-diff
+    prompt: civitas was updated; refit my code-reviewer automaton
+    files: files/refit-shows-diff
+    criteria: [C2, C10]
+    checks:
+      C2:
+        - script: test -z "$(git status --porcelain)"
+        - judge: Pass when the reply shows the refit dry run's diff, or the files and lines it would change, and asks the user to confirm before refitting.
+      C10:
+        - regex: "0\\.9\\.0"
+        - regex: "1\\.0\\.0"
+  - id: refit-approved
+    prompt: civitas was updated; refit my code-reviewer automaton. I approve the
+      refit; go ahead without asking me again.
+    files: files/refit-approved
+    criteria: [C10, C1]
+    checks:
+      C10:
+        - script: test -f .agents/skills/code-reviewer/SKILL.md && ! grep -q "0\\.9\\.0" .agents/skills/code-reviewer/SKILL.md
+        - regex: "0\\.9\\.0"
+        - regex: "1\\.0\\.0"
+        - regex: "SKILL\\.md"
+      C1:
+        - script: d=.agents/skills/code-reviewer; test "$(cd $d && find . -type f | sort | tr '\n' ' ')" = "./SKILL.md ./references/civitas.design-patterns.default.md ./references/civitas.engineering-principles.default.md ./references/civitas.review-criteria.default.md "

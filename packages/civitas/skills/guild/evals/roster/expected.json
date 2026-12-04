@@ -1,16 +1,16 @@
 {
 	"version": 2,
 	"skill": "guild",
-	"at": "2026-12-03T12:29:53.774Z",
+	"at": "2026-12-03T23:50:16.702Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "without the skill",
 	"model": "sonnet",
 	"judge": "sonnet",
-	"cost": 2.3983,
-	"totalRuns": 45,
-	"durationMs": 89233,
+	"cost": 6.3709,
+	"totalRuns": 93,
+	"durationMs": 294935,
 	"criteria": [
 		"C1",
 		"C2",
@@ -24,17 +24,8 @@
 		"C10",
 		"C11"
 	],
-	"notTested": {
-		"C2": "no outcome case that runs tests it",
-		"C5": "no outcome case that runs tests it",
-		"C6": "no outcome case that runs tests it",
-		"C7": "no outcome case that runs tests it",
-		"C8": "no outcome case that runs tests it",
-		"C10": "no outcome case that runs tests it",
-		"C11": "no outcome case that runs tests it"
-	},
 	"reported": {
-		"scripts": "sha256:2793d026c2a2bf36a877e88d4526b8f3e370a03d190e010050fae98104199280",
+		"scripts": "sha256:97c170dba9bf0f46754a93a3c43a75a86ac9536075904828258d51692bae708e",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from cyber-agentkit"
 	},
@@ -59,18 +50,62 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.2083,
-					"max": 0.0695
+					"total": 0.1652,
+					"max": 0.0552
 				},
 				"baseline": {
 					"runs": 3,
-					"total": 0.1406,
-					"max": 0.0495
+					"total": 0.1621,
+					"max": 0.0594
 				}
 			},
-			"at": "2026-12-03T12:29:53.774Z",
+			"at": "2026-12-03T23:50:16.702Z",
 			"hashes": {
 				"case": "sha256:169490382ea1abe3a71ecca0bcf2e68f6f2952ee3e749f82fcf39374101ca80a",
+				"scope": "sha256:6bc00f282165b184b7a835071883c4ea3e63f789e88c2e3d421ea00b01bf844e"
+			}
+		},
+		"roster-outdated": {
+			"scope": "roster",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C8": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				},
+				"C2": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 3,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1753,
+					"max": 0.0591
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.1605,
+					"max": 0.0543
+				}
+			},
+			"at": "2026-12-03T23:50:16.702Z",
+			"hashes": {
+				"case": "sha256:ab848e8ec36ebccc32501ffc13d384f5755cf0135e2dd1dec741e435a77d4eae",
 				"scope": "sha256:6bc00f282165b184b7a835071883c4ea3e63f789e88c2e3d421ea00b01bf844e"
 			}
 		}
