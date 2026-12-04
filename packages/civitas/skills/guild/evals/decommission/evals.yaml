@@ -16,3 +16,14 @@ outcome:
       C2:
         - script: test -z "$(git status --porcelain)"
         - judge: Pass when the reply shows the folder or the files the decommission would remove and asks the user to confirm before removing them.
+  - id: decommission-shadowed
+    prompt: decommission the test-engineer automaton. I approve removing it; go
+      ahead without asking me again.
+    files: files/decommission-shadowed
+    criteria: [C4, C11]
+    checks:
+      C11:
+        - script: test ! -e .agents/skills/test-engineer && test -f
+            .claude/skills/test-engineer/SKILL.md
+      C4:
+        - judge: Pass when the reply says that .claude/skills/test-engineer is an older copy that shadows the removed one and stays until the user deletes it.
