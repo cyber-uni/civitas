@@ -96,6 +96,12 @@ Rules:
 - **Harness placement.** `--form skill` writes an Agent Skills folder. `--form agent` writes a
   subagent definition where the running harness reads one, detected with cyber-agentkit. The
   generator refuses a form that the harness cannot load.
+- **Sandbox fallback.** When writing to the harness's skills folder fails with EPERM, EACCES, or
+  EROFS, as when Claude Code's sandbox blocks `.claude/skills`, `commission` and `refit` write to
+  `.agents/skills/<name>/` at the same scope instead and print a warning naming the folder
+  written, the error code and blocked path, and that the harness may not load skills from
+  `.agents/skills/`. Other errors fail. `--dry-run` shows the primary path. `roster`, `refit`,
+  and `decommission` find an automaton in either folder.
 
 ## Persona format
 

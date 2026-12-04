@@ -7,4 +7,8 @@
 3. Show the diff it printed, and say from which persona version to which. Say that a refit overwrites any hand edit to
    the automaton's files, while customizations in the references folders are kept.
 4. Ask the user to confirm. On no, write nothing.
-5. On yes, run `refit <name>` with the same flags, and report the files it changed.
+5. On yes, run `refit <name>` with the same flags, and report the files it changed. A refit writes back to the
+   folder the automaton lives in. When a warning says the write was blocked and it wrote to `.agents/skills/`
+   instead, tell the user in substance what it said: which folder it wrote to, why (the error and the blocked path),
+   that the harness may not load skills from `.agents/skills/` unless it reads that folder or the user moves or links
+   it, and that the earlier copy is unchanged and shadows the new one until the user removes it.

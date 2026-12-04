@@ -51,3 +51,8 @@ export function allSkillsFolders(place: Place, scope: Scope): string[] {
 	const base = scope === 'repo' ? place.repoRoot : place.home
 	return [...relatives].sort().map((dir) => join(base, dir))
 }
+
+/** The open Agent Skills folder at a scope, where a write falls back to when the harness's own folder is blocked. */
+export function openSkillsFolder(place: Place, scope: Scope) {
+	return join(scope === 'repo' ? place.repoRoot : place.home, OPEN_SKILLS_DIR)
+}

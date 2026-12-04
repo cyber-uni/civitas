@@ -1,10 +1,19 @@
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { parse } from 'yaml'
 import { type Io, main } from '../src/cli.js'
-import { type Context, commission, decommission, personaList, personaShow, refit, roster } from '../src/commands.js'
+import {
+	type Context,
+	commission,
+	decommission,
+	personaList,
+	personaShow,
+	refit,
+	roster,
+	writeWithFallback,
+} from '../src/commands.js'
 
 const fixturePlugin = join(import.meta.dirname, 'fixtures', 'plugin')
 const claudeEnv = { CLAUDECODE: '1', CLAUDE_CODE_SESSION_ID: 'test' }
@@ -352,5 +361,97 @@ describe('roster --outdated', () => {
 		const { out } = cli(['roster', '--outdated'])
 		expect(out).toContain('code-reviewer | repo | code-reviewer@1.0.0 | refit to 1.1.0 |')
 		expect(out).not.toContain('test-engineer')
+	})
+})
+
+describe('sandbox fallback', () => {
+	const blocked = process.getuid?.() === 0 ? it.skip : it
+
+	/** Make `.claude/skills` unwritable, as Claude Code's sandbox does. */
+	function blockClaudeSkills() {
+		const folder = join(ctx.repoRoot, '.claude', 'skills')
+		mkdirSync(folder, { recursive: true })
+		chmodSync(folder, 0o555)
+		return folder
+	}
+
+	afterEach(() => {
+		const folder = join(ctx.repoRoot, '.claude', 'skills')
+		if (existsSync(folder)) chmodSync(folder, 0o755)
+	})
+
+	blocked('commission falls back to .agents/skills and says why', () => {
+		const folder = blockClaudeSkills()
+		const result = commission({ ...ctx, env: claudeEnv }, 'code-reviewer')
+		expect(result.dir).toBe(join(ctx.repoRoot, '.agents', 'skills', 'code-reviewer'))
+		expect(existsSync(join(result.dir, 'SKILL.md'))).toBe(true)
+		expect(existsSync(join(folder, 'code-reviewer'))).toBe(false)
+		expect(result.warnings.join('\n')).toMatch(/EACCES.*.*may not load/s)
+	})
+
+	blocked('prints the fallback notice as a warning, and --dry-run keeps the primary path', () => {
+		blockClaudeSkills()
+		const dry = cli(['commission', 'code-reviewer', '--dry-run'], { env: claudeEnv })
+		expect(dry.out).toContain(join(ctx.repoRoot, '.claude', 'skills', 'code-reviewer'))
+		expect(dry.err).toBe('')
+		const real = cli(['commission', 'code-reviewer'], { env: claudeEnv })
+		expect(real.code).toBe(0)
+		expect(real.err).toMatch(/^warning: wrote to .*\.agents\/skills\/code-reviewer instead of .*EACCES/)
+		expect(real.out).toContain(`folder: ${join(ctx.repoRoot, '.agents', 'skills', 'code-reviewer')}`)
+	})
+
+	blocked('refit and decommission act on an automaton in the fallback folder', () => {
+		blockClaudeSkills()
+		const env = { ...ctx, env: claudeEnv }
+		commission(env, 'code-reviewer')
+		const file = join(ctx.pluginRoot, 'guild', 'code-reviewer', 'persona.md')
+		writeFileSync(file, readFileSync(file, 'utf8').replace('version: 1.0.0', 'version: 1.1.0'))
+		const refitted = refit(env, 'code-reviewer')
+		expect(refitted.written).toBe(true)
+		expect(refitted.dir).toBe(join(ctx.repoRoot, '.agents', 'skills', 'code-reviewer'))
+		expect(refitted.warnings).toEqual([])
+		expect(frontmatter(join(refitted.dir, 'SKILL.md')).metadata).toMatchObject({ 'persona-version': '1.1.0' })
+		expect(decommission(env, 'code-reviewer').removed).toBe(true)
+		expect(existsSync(refitted.dir)).toBe(false)
+	})
+
+	blocked('refit of an automaton in a blocked harness folder writes to the fallback', () => {
+		const env = { ...ctx, env: claudeEnv }
+		const created = commission(env, 'code-reviewer')
+		const file = join(ctx.pluginRoot, 'guild', 'code-reviewer', 'persona.md')
+		writeFileSync(file, readFileSync(file, 'utf8').replace('version: 1.0.0', 'version: 1.1.0'))
+		chmodSync(created.dir, 0o555)
+		chmodSync(join(created.dir, 'SKILL.md'), 0o444)
+		try {
+			const refitted = refit(env, 'code-reviewer')
+			expect(refitted.dir).toBe(join(ctx.repoRoot, '.agents', 'skills', 'code-reviewer'))
+			expect(refitted.warnings.join('\n')).toMatch(/EACCES|EPERM/)
+		} finally {
+			chmodSync(created.dir, 0o755)
+		}
+	})
+
+	it('falls back only on permission-style errors', () => {
+		for (const code of ['EPERM', 'EACCES', 'EROFS']) {
+			const result = writeWithFallback(ctx, 'repo', join(ctx.repoRoot, '.claude', 'skills', 'x'), (dir) => {
+				if (dir.includes('.claude')) throw Object.assign(new Error('blocked'), { code, path: '/blocked' })
+			})
+			expect(result.dir).toBe(join(ctx.repoRoot, '.agents', 'skills', 'x'))
+			expect(result.notice).toContain(`${code} on /blocked`)
+			rmSync(result.dir, { recursive: true, force: true })
+		}
+		expect(() =>
+			writeWithFallback(ctx, 'repo', join(ctx.repoRoot, '.claude', 'skills', 'x'), () => {
+				throw Object.assign(new Error('full'), { code: 'ENOSPC' })
+			}),
+		).toThrow('full')
+	})
+
+	it('fails when the fallback folder is blocked too', () => {
+		expect(() =>
+			writeWithFallback(ctx, 'user', join(ctx.home, '.claude', 'skills', 'x'), () => {
+				throw Object.assign(new Error('blocked'), { code: 'EROFS' })
+			}),
+		).toThrow(/cannot write/)
 	})
 })
