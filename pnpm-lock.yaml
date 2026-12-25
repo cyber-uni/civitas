@@ -225,8 +225,8 @@ importers:
         specifier: ^26.0.0
         version: 26.6.11
       cyber-agentkit:
-        specifier: ^2.16.0
-        version: 2.16.0
+        specifier: ^3.0.0
+        version: 3.0.0
       diff:
         specifier: ^9.0.0
         version: 9.0.0
@@ -2224,9 +2224,9 @@ packages:
     resolution: {integrity: sha512-0LrrStPOdJj+SPCCrGhzryycLjwcgUSHBtxNA8aIDxf0GLsRh1cKYhB00Gd1lDOS4yGH69+SNn13+TWbVHETFQ==}
     engines: {node: ^10 || ^12.20.0 || ^14.13.0 || >=15.0.0, npm: '>=7.0.0'}
 
-  cyber-agentkit@2.16.0:
-    resolution: {integrity: sha512-VwWSpQJ929DQu1GkNSAvTDiLKJm/7SNHJ6Ae38H1elodHBu3lmU3Z41TJqmS6UwBE61TLt/0RQ9y8IkC4To4sw==}
-    engines: {node: '>=22'}
+  cyber-agentkit@3.0.0:
+    resolution: {integrity: sha512-H9Nnp8iITO4f/vfVZmWr+PVeyepD+wlm7pXCsBnPty/aqCOh1yYuvlPwNEfSrNJpfnm4EeI721SdDbQtfqkqcA==}
+    engines: {node: ^22.12 || >=24}
     hasBin: true
     peerDependencies:
       clibuilder: ^12.2.0
@@ -5517,7 +5517,7 @@ snapshots:
     dependencies:
       css-tree: 2.2.1
 
-  cyber-agentkit@2.16.0: {}
+  cyber-agentkit@3.0.0: {}
 
   cytoscape-cose-bilkent@4.1.0(cytoscape@3.35.1):
     dependencies:

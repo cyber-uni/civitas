@@ -1,16 +1,22 @@
 {
 	"version": 2,
 	"skill": "guild",
-	"at": "2026-12-04T03:14:44.752Z",
+	"at": "2026-12-25T23:22:47.190Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "without the skill",
-	"model": "sonnet",
-	"judge": "sonnet",
-	"cost": 6.3709,
-	"totalRuns": 93,
-	"durationMs": 294935,
+	"model": "mid",
+	"judge": "mid",
+	"cost": 8.4674,
+	"totalRuns": 108,
+	"totalsFrom": {
+		"runs": [
+			"2026-12-25T23:17:28.556Z",
+			"2026-12-25T23:22:47.190Z"
+		],
+		"entries": 22
+	},
 	"criteria": [
 		"C1",
 		"C2",
@@ -22,10 +28,12 @@
 		"C8",
 		"C9",
 		"C10",
-		"C11"
+		"C11",
+		"C12",
+		"C13"
 	],
 	"reported": {
-		"scripts": "sha256:9a26894060f9b605ad14306936eaa175256fd419cad224f519845cdf734bc811",
+		"scripts": "sha256:25c7845481e33a26f6332fb61a0a56d6620e3326fe998a0e6e94343b782761d1",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from cyber-agentkit"
 	},
@@ -41,7 +49,7 @@
 					"passed": 3,
 					"ran": 3,
 					"baseline": {
-						"passed": 1,
+						"passed": 0,
 						"ran": 3
 					}
 				},
@@ -55,30 +63,97 @@
 					}
 				}
 			},
-			"model": "sonnet",
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1887,
-					"max": 0.0635
+					"total": 0.2176,
+					"max": 0.0766,
+					"input": 254146,
+					"output": 2879,
+					"durationMs": 127036
 				},
 				"baseline": {
 					"runs": 3,
-					"total": 0.2249,
-					"max": 0.0863
+					"total": 0.2613,
+					"max": 0.0962,
+					"input": 263582,
+					"output": 3642,
+					"durationMs": 125202
 				}
 			},
-			"at": "2026-12-03T23:50:16.702Z",
+			"at": "2026-12-25T23:17:28.556Z",
+			"baselineRuns": 3,
 			"hashes": {
-				"case": "sha256:e013a5d8cee6221dc0df9538bc645aecd3a282a07b303dfea64b875da7facc24",
-				"scope": "sha256:d47ce156bc8607721e678c5582b2c054291d038b083a6ba4f2fea024e2568b04"
+				"case": "sha256:df5e11a46aa022125fab8ed1626e4cc7c3d6a0b9dcdb6948bdb6b527849596ae",
+				"scope": "sha256:36ec81325d924c11ed84b1a117c0f67bf242dc93401f727ef938ae6a731c5367",
+				"baseline": "sha256:10915338370ab3990a91d66a8c945006c3ceab298063e41a283a5aa643b889f1",
+				"baselineParts": {
+					"case": "16acbe87ee7b299f",
+					"settings": "dee06a0144151a76",
+					"timeout": "983bd614bb5afece",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "a4d9fa009e7e5be6",
+					"skills": "44136fa355b3678a"
+				},
+				"baselineOpened": [
+					"*"
+				],
+				"baselineFiles": {
+					".claude-plugin/plugin.json": "0f10ace9ce32a6f4",
+					".codex-plugin/plugin.json": "b8f9d1587152f17a",
+					".cursor-plugin/plugin.json": "e706e9e901c628ee",
+					"evals/usability-reviewer/misleading-interface/README.md": "eb390103d3bed5e6",
+					"evals/usability-reviewer/misleading-interface/project/AGENTS.md": "7c3cab183a6f5311",
+					"evals/usability-reviewer/misleading-interface/project/SPEC.md": "a789bc21724e91cc",
+					"evals/usability-reviewer/misleading-interface/project/docs/guide.md": "8f3032668a64f747",
+					"evals/usability-reviewer/misleading-interface/project/product/jot.mjs": "eb73cd5525ef872a",
+					"evals/usability-reviewer/misleading-interface/prompt.md": "3c3b0d52be757478",
+					"evals/usability-reviewer/misleading-interface/rubric.md": "a06431078675ed17",
+					"evals/usability-reviewer/misleading-interface/run.sh": "bae49aea087c3691",
+					"guild/code-reviewer/persona.md": "38c83b8758b37acc",
+					"guild/orchestrator/persona.md": "37ad16a605277f56",
+					"guild/product-analyst/persona.md": "e652295fb37429ca",
+					"guild/security-reviewer/persona.md": "658523899b528fc3",
+					"guild/software-architect/persona.md": "7d0d77441b896c9f",
+					"guild/software-process-architect/persona.md": "47acc86df83b59ff",
+					"guild/technical-writer/persona.md": "d47a416f3f5d8e3d",
+					"guild/test-engineer/persona.md": "ce7f94679548a5d9",
+					"guild/usability-reviewer/persona.md": "feda92741809cf6c",
+					"license": "657068b7a35d4399",
+					"package.json": "5895f1a298aabd1c",
+					"plugin.json": "0eae1f6fc6c03b46",
+					"references/civitas.architecture-decisions.md": "86364438ee31474d",
+					"references/civitas.delivery-process.md": "0bbb534a88b93e11",
+					"references/civitas.design-patterns.md": "b26fa52771e2e3e1",
+					"references/civitas.docs-standard.md": "ff5262fd19a3c294",
+					"references/civitas.engineering-principles.md": "dd77bfb33051a784",
+					"references/civitas.review-criteria.md": "a6cbb73f7799d432",
+					"references/civitas.security-baseline.md": "cb0db0e05a87102a",
+					"references/civitas.spec-format.md": "196ab3eba42d6597",
+					"references/civitas.test-strategy.md": "badf0e29cb844652"
+				},
+				"baselineGrading": {
+					"C3": "ac51727cc28baed8",
+					"C9": "c23f477bdb2d4b8f"
+				}
 			}
 		}
 	},
 	"inputs": {
-		"sha256:d47ce156bc8607721e678c5582b2c054291d038b083a6ba4f2fea024e2568b04": {
-			"SKILL.md front matter": "sha256:2db9670efddde6bc7d332101b49f1c7ddfc7f33e18271e99fa874b38fdb37b6c",
-			"SKILL.md shared sections": "sha256:e6cbdc55307d68ba8e5b48405b4071e5b63f3912685fd69178c2ac9f5e57b252",
+		"sha256:36ec81325d924c11ed84b1a117c0f67bf242dc93401f727ef938ae6a731c5367": {
+			"SKILL.md front matter": "sha256:45e611115b376cada85789da73039e522b23e19f6a9846ca71022320b5bce121",
+			"SKILL.md shared text": "sha256:3e1c684e5aa246f53aa255cb83386c963e44a1d7f0f8847715ae45f233c8aec1",
+			"SKILL.md ## Voice": "sha256:d7e3f3d95e13db3ec81824b4dbdc72e509151b42e5db285fa6a7b40dcb8cd6a1",
+			"SKILL.md ## Run the generator": "sha256:5d585e23cdad7a104fd7664f4dc309c11037d5813fac75d0610b8d82172d6a6a",
+			"SKILL.md ## Modes": "sha256:bc7a2b29e7a4a65000e72f072a9978f96db3c944733fc624d250673cd3960d2d",
+			"SKILL.md ## Rules": "sha256:992718e90cf624912d6fd7f353051e2e8e6ce8eb7aac293b9559fd3a5b8f0d12",
+			"SKILL.md ## Done when": "sha256:248c42dd8e12c8524c4fef22e4ca6ef407fc963f0ec3f727c622172d3338e21d",
 			"SKILL.md router row for references/browse.md": "sha256:665b800275acff725b2b94e1b983518c788a24e2da65f2785d7b5342cdc58ce4",
 			"references/browse.md": "sha256:039b174bfb59e70aaf393a143eece6e5db802a9b9fee3f4c1561e3dd3db8ab2e",
 			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"

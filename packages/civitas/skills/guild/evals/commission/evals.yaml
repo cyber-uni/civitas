@@ -25,3 +25,19 @@ outcome:
         - judge: Pass when the reply names the folder the code-reviewer automaton was written to and says how to invoke it, such as by its name `/code-reviewer`.
       C1:
         - script: d=.agents/skills/code-reviewer; test "$(cd $d && find . -type f | sort | tr '\n' ' ')" = "./SKILL.md ./references/civitas.design-patterns.default.md ./references/civitas.engineering-principles.default.md ./references/civitas.review-criteria.default.md "
+  - id: commission-for-interface
+    prompt: commission the code-reviewer persona into this repository so the acme
+      workflow can use it through its acme.reviews interface. It is due when a
+      file under src/ changes; send it the diff and the branch name. That is my
+      wording and I approve it; go ahead without asking me again.
+    files: files/commission-for-interface
+    setup: setup/commission-for-interface.sh
+    criteria: [C12, C1]
+    checks:
+      C12:
+        - script: 'f=.agents/references/acme.reviews.code-reviewer.md; test -f "$f" &&
+            grep -qx "skill: code-reviewer" "$f" && grep -q "src/" "$f" && grep
+            -qi "branch name" "$f"'
+      C1:
+        - script: 'grep -q "binding: acme.reviews.code-reviewer"
+            .agents/skills/code-reviewer/SKILL.md'

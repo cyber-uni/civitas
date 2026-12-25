@@ -1,16 +1,22 @@
 {
 	"version": 2,
 	"skill": "guild",
-	"at": "2026-12-04T03:14:44.752Z",
+	"at": "2026-12-25T23:22:47.190Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "without the skill",
-	"model": "sonnet",
-	"judge": "sonnet",
-	"cost": 6.3709,
-	"totalRuns": 93,
-	"durationMs": 294935,
+	"model": "mid",
+	"judge": "mid",
+	"cost": 8.4674,
+	"totalRuns": 108,
+	"totalsFrom": {
+		"runs": [
+			"2026-12-25T23:17:28.556Z",
+			"2026-12-25T23:22:47.190Z"
+		],
+		"entries": 22
+	},
 	"criteria": [
 		"C1",
 		"C2",
@@ -22,10 +28,12 @@
 		"C8",
 		"C9",
 		"C10",
-		"C11"
+		"C11",
+		"C12",
+		"C13"
 	],
 	"reported": {
-		"scripts": "sha256:9a26894060f9b605ad14306936eaa175256fd419cad224f519845cdf734bc811",
+		"scripts": "sha256:25c7845481e33a26f6332fb61a0a56d6620e3326fe998a0e6e94343b782761d1",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from cyber-agentkit"
 	},
@@ -55,23 +63,88 @@
 					}
 				}
 			},
-			"model": "sonnet",
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1826,
-					"max": 0.0621
+					"total": 0.1949,
+					"max": 0.0659,
+					"input": 233029,
+					"output": 1873,
+					"durationMs": 43406
 				},
 				"baseline": {
 					"runs": 3,
-					"total": 0.5235,
-					"max": 0.2214
+					"total": 0.4456,
+					"max": 0.155,
+					"input": 722596,
+					"output": 10579,
+					"durationMs": 111805
 				}
 			},
-			"at": "2026-12-04T03:14:44.752Z",
+			"at": "2026-12-25T23:22:47.190Z",
+			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:fef731860512998539002aa1862946b3c865f167cb86274688c21bc5e236651e",
-				"scope": "sha256:3e7108f581a8a530ea0550b9d0f158c6cff014d951f96766e4b90494017397af"
+				"scope": "sha256:d4f3dbb23094c9f2f6fdc8277ade3ddcc3848a1524a569838ec46312329bccf3",
+				"baseline": "sha256:ab2c2fd0d5b897e111c4324f9f717c8055f549169ff7b7e5d8b5a6798938e09d",
+				"baselineParts": {
+					"case": "33620bffc5cb3604",
+					"settings": "dee06a0144151a76",
+					"timeout": "983bd614bb5afece",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "a4d9fa009e7e5be6",
+					"skills": "38feac940bcf7f2f"
+				},
+				"baselineSkills": {
+					"skill": "none"
+				},
+				"baselineOpened": [
+					"*"
+				],
+				"baselineFiles": {
+					".claude-plugin/plugin.json": "0f10ace9ce32a6f4",
+					".codex-plugin/plugin.json": "b8f9d1587152f17a",
+					".cursor-plugin/plugin.json": "e706e9e901c628ee",
+					"evals/usability-reviewer/misleading-interface/README.md": "eb390103d3bed5e6",
+					"evals/usability-reviewer/misleading-interface/project/AGENTS.md": "7c3cab183a6f5311",
+					"evals/usability-reviewer/misleading-interface/project/SPEC.md": "a789bc21724e91cc",
+					"evals/usability-reviewer/misleading-interface/project/docs/guide.md": "8f3032668a64f747",
+					"evals/usability-reviewer/misleading-interface/project/product/jot.mjs": "eb73cd5525ef872a",
+					"evals/usability-reviewer/misleading-interface/prompt.md": "3c3b0d52be757478",
+					"evals/usability-reviewer/misleading-interface/rubric.md": "a06431078675ed17",
+					"evals/usability-reviewer/misleading-interface/run.sh": "bae49aea087c3691",
+					"guild/code-reviewer/persona.md": "38c83b8758b37acc",
+					"guild/orchestrator/persona.md": "37ad16a605277f56",
+					"guild/product-analyst/persona.md": "e652295fb37429ca",
+					"guild/security-reviewer/persona.md": "658523899b528fc3",
+					"guild/software-architect/persona.md": "7d0d77441b896c9f",
+					"guild/software-process-architect/persona.md": "47acc86df83b59ff",
+					"guild/technical-writer/persona.md": "d47a416f3f5d8e3d",
+					"guild/test-engineer/persona.md": "ce7f94679548a5d9",
+					"guild/usability-reviewer/persona.md": "feda92741809cf6c",
+					"license": "657068b7a35d4399",
+					"package.json": "5895f1a298aabd1c",
+					"plugin.json": "0eae1f6fc6c03b46",
+					"references/civitas.architecture-decisions.md": "86364438ee31474d",
+					"references/civitas.delivery-process.md": "0bbb534a88b93e11",
+					"references/civitas.design-patterns.md": "b26fa52771e2e3e1",
+					"references/civitas.docs-standard.md": "ff5262fd19a3c294",
+					"references/civitas.engineering-principles.md": "dd77bfb33051a784",
+					"references/civitas.review-criteria.md": "a6cbb73f7799d432",
+					"references/civitas.security-baseline.md": "cb0db0e05a87102a",
+					"references/civitas.spec-format.md": "196ab3eba42d6597",
+					"references/civitas.test-strategy.md": "badf0e29cb844652"
+				},
+				"baselineGrading": {
+					"C10": "848a4c4799075f68",
+					"C2": "0f70a50c18cfae0d"
+				}
 			}
 		},
 		"refit-approved": {
@@ -99,30 +172,97 @@
 					}
 				}
 			},
-			"model": "sonnet",
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.2061,
-					"max": 0.0691
+					"total": 0.2157,
+					"max": 0.0727,
+					"input": 274374,
+					"output": 2665,
+					"durationMs": 75312
 				},
 				"baseline": {
 					"runs": 3,
-					"total": 0.4664,
-					"max": 0.1726
+					"total": 0.4462,
+					"max": 0.1551,
+					"input": 786163,
+					"output": 11536,
+					"durationMs": 142873
 				}
 			},
-			"at": "2026-12-04T03:14:44.752Z",
+			"at": "2026-12-25T23:22:47.190Z",
+			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:70f049e81e537a3853f4cddd0b636c99696738e4eea4896b6bfe37548944cb6c",
-				"scope": "sha256:3e7108f581a8a530ea0550b9d0f158c6cff014d951f96766e4b90494017397af"
+				"scope": "sha256:d4f3dbb23094c9f2f6fdc8277ade3ddcc3848a1524a569838ec46312329bccf3",
+				"baseline": "sha256:e899c060acfc3ae528d91558814c96a9dc06c21482334a2f40d60e87271c4e10",
+				"baselineParts": {
+					"case": "afaef4eb202df8ba",
+					"settings": "dee06a0144151a76",
+					"timeout": "983bd614bb5afece",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "74234e98afe7498f",
+					"plugin": "a4d9fa009e7e5be6",
+					"skills": "44136fa355b3678a"
+				},
+				"baselineOpened": [
+					"*"
+				],
+				"baselineFiles": {
+					".claude-plugin/plugin.json": "0f10ace9ce32a6f4",
+					".codex-plugin/plugin.json": "b8f9d1587152f17a",
+					".cursor-plugin/plugin.json": "e706e9e901c628ee",
+					"evals/usability-reviewer/misleading-interface/README.md": "eb390103d3bed5e6",
+					"evals/usability-reviewer/misleading-interface/project/AGENTS.md": "7c3cab183a6f5311",
+					"evals/usability-reviewer/misleading-interface/project/SPEC.md": "a789bc21724e91cc",
+					"evals/usability-reviewer/misleading-interface/project/docs/guide.md": "8f3032668a64f747",
+					"evals/usability-reviewer/misleading-interface/project/product/jot.mjs": "eb73cd5525ef872a",
+					"evals/usability-reviewer/misleading-interface/prompt.md": "3c3b0d52be757478",
+					"evals/usability-reviewer/misleading-interface/rubric.md": "a06431078675ed17",
+					"evals/usability-reviewer/misleading-interface/run.sh": "bae49aea087c3691",
+					"guild/code-reviewer/persona.md": "38c83b8758b37acc",
+					"guild/orchestrator/persona.md": "37ad16a605277f56",
+					"guild/product-analyst/persona.md": "e652295fb37429ca",
+					"guild/security-reviewer/persona.md": "658523899b528fc3",
+					"guild/software-architect/persona.md": "7d0d77441b896c9f",
+					"guild/software-process-architect/persona.md": "47acc86df83b59ff",
+					"guild/technical-writer/persona.md": "d47a416f3f5d8e3d",
+					"guild/test-engineer/persona.md": "ce7f94679548a5d9",
+					"guild/usability-reviewer/persona.md": "feda92741809cf6c",
+					"license": "657068b7a35d4399",
+					"package.json": "5895f1a298aabd1c",
+					"plugin.json": "0eae1f6fc6c03b46",
+					"references/civitas.architecture-decisions.md": "86364438ee31474d",
+					"references/civitas.delivery-process.md": "0bbb534a88b93e11",
+					"references/civitas.design-patterns.md": "b26fa52771e2e3e1",
+					"references/civitas.docs-standard.md": "ff5262fd19a3c294",
+					"references/civitas.engineering-principles.md": "dd77bfb33051a784",
+					"references/civitas.review-criteria.md": "a6cbb73f7799d432",
+					"references/civitas.security-baseline.md": "cb0db0e05a87102a",
+					"references/civitas.spec-format.md": "196ab3eba42d6597",
+					"references/civitas.test-strategy.md": "badf0e29cb844652"
+				},
+				"baselineGrading": {
+					"C1": "c222871fda4b67be",
+					"C10": "54c47adcb11b4ac6"
+				}
 			}
 		}
 	},
 	"inputs": {
-		"sha256:3e7108f581a8a530ea0550b9d0f158c6cff014d951f96766e4b90494017397af": {
-			"SKILL.md front matter": "sha256:2db9670efddde6bc7d332101b49f1c7ddfc7f33e18271e99fa874b38fdb37b6c",
-			"SKILL.md shared sections": "sha256:e6cbdc55307d68ba8e5b48405b4071e5b63f3912685fd69178c2ac9f5e57b252",
+		"sha256:d4f3dbb23094c9f2f6fdc8277ade3ddcc3848a1524a569838ec46312329bccf3": {
+			"SKILL.md front matter": "sha256:45e611115b376cada85789da73039e522b23e19f6a9846ca71022320b5bce121",
+			"SKILL.md shared text": "sha256:3e1c684e5aa246f53aa255cb83386c963e44a1d7f0f8847715ae45f233c8aec1",
+			"SKILL.md ## Voice": "sha256:d7e3f3d95e13db3ec81824b4dbdc72e509151b42e5db285fa6a7b40dcb8cd6a1",
+			"SKILL.md ## Run the generator": "sha256:5d585e23cdad7a104fd7664f4dc309c11037d5813fac75d0610b8d82172d6a6a",
+			"SKILL.md ## Modes": "sha256:bc7a2b29e7a4a65000e72f072a9978f96db3c944733fc624d250673cd3960d2d",
+			"SKILL.md ## Rules": "sha256:992718e90cf624912d6fd7f353051e2e8e6ce8eb7aac293b9559fd3a5b8f0d12",
+			"SKILL.md ## Done when": "sha256:248c42dd8e12c8524c4fef22e4ca6ef407fc963f0ec3f727c622172d3338e21d",
 			"SKILL.md router row for references/refit.md": "sha256:d9b720da27a8261a1b44bd2faae45ca39cbbee746617fe446bede78c8056e967",
 			"references/refit.md": "sha256:9f7fd5a025a42bc99659dbc99189ec99f150134b8684e4acb71c4aae232332e3",
 			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"

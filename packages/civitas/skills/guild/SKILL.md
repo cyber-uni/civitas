@@ -32,10 +32,10 @@ from the working folder.
 | --- | --- |
 | `persona list [query]` | One line per persona: `id \| title \| summary`, or `no persona matched` |
 | `persona show <id>` | The persona in full: its fields, its standards, its sources, and its body |
-| `commission <id> [--as <name>] [--scope repo\|user] [--auto] [--dry-run]` | The automaton's folder and the files written |
+| `commission <id> [--as <name>] [--scope repo\|user] [--auto] [--for <interface> [--sections <file>]] [--dry-run]` | The automaton's folder and the files written, and the binding `--for` wrote |
 | `roster [--outdated]` | One line per automaton: `name \| scope \| persona@version \| status \| standards \| folder`; with `--outdated`, only those whose persona has a newer version |
 | `refit <name> [--scope repo\|user] [--dry-run]` | Whether the automaton is current, and a unified diff of each file that changes |
-| `decommission <name> [--scope repo\|user] [--dry-run]` | The automaton's folder and the files removed |
+| `decommission <name> [--scope repo\|user] [--dry-run]` | The automaton's folder and the files removed, and its binding with the binding's text |
 
 It prints warnings on stderr as `warning: <text>`. When a command cannot complete, it exits 1 and prints
 `civitas: <reason>` on stderr; on bad usage it exits 2. Pass each warning and each reason on to the user as printed.
@@ -87,3 +87,7 @@ Before reporting done, check each against the result, and report any that fails.
 - **C10.** refit reported the persona version it moved from and to, and the files it changed, or that the automaton
   was current.
 - **C11.** decommission reported the folder removed, and that the customizations of its standards were kept.
+- **C12.** After commission for an interface, the binding names the automaton under `skill`, and its sections hold text
+  the user gave or approved.
+- **C13.** decommission showed the text of a binding it would remove before the user said yes, and reported the binding
+  removed, or kept with the reason.

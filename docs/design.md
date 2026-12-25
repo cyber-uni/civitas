@@ -77,10 +77,10 @@ The generator is a CLI built from `src/` and bundled into
 | --- | --- |
 | `persona list [query]` | Prints the personas in a compact form: id, title, and a one-line summary. |
 | `persona show <id>` | Prints one persona in full, with the standards it loads. |
-| `commission <id> [--as <name>] [--scope repo\|user] [--form skill\|agent] [--auto] [--dry-run]` | Generates an automaton. |
+| `commission <id> [--as <name>] [--scope repo\|user] [--form skill\|agent] [--auto] [--for <interface> [--sections <file>]] [--dry-run]` | Generates an automaton, and with `--for`, the binding that lets another skill use it. |
 | `roster` | Lists the commissioned automatons found in each scope. |
 | `refit <name> [--dry-run]` | Regenerates an automaton from its persona's current version. |
-| `decommission <name> [--dry-run]` | Removes an automaton. |
+| `decommission <name> [--dry-run]` | Removes an automaton, and the binding `--for` wrote with it. |
 
 Rules:
 
@@ -190,7 +190,7 @@ The reviewers' brief stays in the persona, since no other persona needs it.
 
 ## Use by other skills
 
-Status: designed, not built. Decided on 2026-12-25.
+Decided on 2026-12-25.
 
 A skill or workflow of another plugin, such as cyber-sdd, can have an automaton do part of its work
 without knowing that it comes from civitas, or its name. The automaton's name cannot be the link:
@@ -209,15 +209,25 @@ The link is a cyber-agentkit
   interface lists a string `skill` under `frontmatter`, which names the skill to run. With no
   binding, the consumer goes on without that work and says so.
 - **`commission <id> --for <interface>` writes the binding,** with the automaton's actual name, at
-  the scope it commissions to. `decommission` removes the binding it wrote. The generator reads any
-  interface it is given and contains no consumer's name. It refuses one that does not list `skill`.
+  the scope it commissions to, in `.agents/references/`. It is named `<interface>.<automaton>`, or
+  `<interface>` when the interface takes one implementation. The generator reads any interface it is
+  given and contains no consumer's name. It refuses one that does not list a string `skill`, and a
+  binding that already exists.
+- **The caller passes the binding's text.** The generator writes no prose of its own, and a persona
+  that carried the text would name consumers. `--sections <file>` gives a Markdown file with the
+  interface's sections, and any other front matter the interface lists. The `guild` skill drafts it
+  with the user from what the interface says each section holds. The generator checks the binding
+  against the interface before it writes anything; when it fails, it lists the sections and writes
+  neither the binding nor the automaton. The description is the persona's summary unless the file
+  gives one.
+- **`decommission` removes the binding it wrote, edited or not, while the binding's `skill` still
+  names the automaton,** since it would point at a skill that is gone. It keeps a binding the user
+  pointed at another skill, and says so. The dry run prints the binding's text, so the user sees any
+  edit before confirming. The automaton records its binding in `metadata.binding`, which `refit`
+  keeps.
 - **`--for` implies `--auto`.** An agent cannot invoke a name-only skill. The cost is that the
   automaton can also trigger on its own.
 - **A binding is not tied to civitas.** A user can write one by hand for any skill.
-
-To settle in the build: where the text of an interface's required sections comes from, since the
-generator writes no prose of its own, and what happens to a binding the user has edited when its
-automaton is decommissioned.
 
 ## Documentation site
 

@@ -3,7 +3,7 @@
  *
  *   node scripts/civitas.mjs persona list [query] [--json]
  *   node scripts/civitas.mjs persona show <id> [--json]
- *   node scripts/civitas.mjs commission <id> [--as <name>] [--scope repo|user] [--form skill|agent] [--auto] [--dry-run] [--json]
+ *   node scripts/civitas.mjs commission <id> [--as <name>] [--scope repo|user] [--form skill|agent] [--auto] [--for <interface> [--sections <file>]] [--dry-run] [--json]
  *   node scripts/civitas.mjs roster [--outdated] [--json]      name | scope | persona@version | status | standards | folder
  *   node scripts/civitas.mjs refit <name> [--scope repo|user] [--dry-run] [--json]
  *   node scripts/civitas.mjs decommission <name> [--scope repo|user] [--dry-run] [--json]
@@ -16,17 +16,19 @@
  * Exit 0 on success, 1 when the command cannot complete, 2 on bad usage.
  */
 
+import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
+import { readContract } from './binding.js'
 import { type Context, commission, decommission, personaList, personaShow, refit, roster } from './commands.js'
 import { CivitasError, UsageError } from './errors.js'
 import { type Form, findRepoRoot, type Scope } from './placement.js'
 
 const USAGE = `usage: civitas.mjs persona list [query] [--json]
        civitas.mjs persona show <id> [--json]
-       civitas.mjs commission <id> [--as <name>] [--scope repo|user] [--form skill|agent] [--auto] [--dry-run] [--json]
+       civitas.mjs commission <id> [--as <name>] [--scope repo|user] [--form skill|agent] [--auto] [--for <interface> [--sections <file>]] [--dry-run] [--json]
        civitas.mjs roster [--outdated] [--json]
        civitas.mjs refit <name> [--scope repo|user] [--dry-run] [--json]
        civitas.mjs decommission <name> [--scope repo|user] [--dry-run] [--json]
@@ -57,7 +59,16 @@ function arg(positionals: string[], index: number, what: string) {
 	return value
 }
 
-function run(argv: string[], io: Io) {
+/** Read the `--sections` file, whose text becomes the binding's sections. */
+function readSections(cwd: string, file: string) {
+	try {
+		return readFileSync(resolve(cwd, file), 'utf8')
+	} catch (error) {
+		throw new CivitasError('sections-unreadable', `cannot read the --sections file: ${(error as Error).message}`)
+	}
+}
+
+async function run(argv: string[], io: Io) {
 	const { values, positionals } = parseArgs({
 		args: argv,
 		allowPositionals: true,
@@ -66,6 +77,8 @@ function run(argv: string[], io: Io) {
 			scope: { type: 'string' },
 			form: { type: 'string' },
 			auto: { type: 'boolean' },
+			for: { type: 'string' },
+			sections: { type: 'string' },
 			outdated: { type: 'boolean' },
 			'dry-run': { type: 'boolean' },
 			json: { type: 'boolean' },
@@ -119,11 +132,15 @@ function run(argv: string[], io: Io) {
 			throw new UsageError('persona takes list or show')
 		}
 		case 'commission': {
-			const result = commission(ctx, arg(positionals, 1, 'persona id'), {
+			const id = arg(positionals, 1, 'persona id')
+			if (values.sections !== undefined && values.for === undefined) throw new UsageError('--sections needs --for')
+			const result = commission(ctx, id, {
 				as: values.as,
 				scope,
 				form: oneOf<Form>('--form', values.form, ['skill', 'agent']),
 				auto: values.auto,
+				for: values.for === undefined ? undefined : await readContract(ctx, values.for),
+				sections: values.sections === undefined ? undefined : readSections(io.cwd, values.sections),
 				dryRun,
 			})
 			for (const w of result.warnings) io.err(`warning: ${w}\n`)
@@ -133,6 +150,7 @@ function run(argv: string[], io: Io) {
 					`${result.written ? 'commissioned' : 'would commission'} ${result.name} from ${result.persona}@${result.personaVersion} (${result.scope} scope, harness ${result.harness})`,
 					`folder: ${result.dir}`,
 					...result.files.map((f) => `  ${f}`),
+					...(result.binding ? [`binding: ${result.binding.path}`] : []),
 					'',
 				].join('\n'),
 			)
@@ -174,6 +192,15 @@ function run(argv: string[], io: Io) {
 					`${result.removed ? 'decommissioned' : 'would decommission'} ${result.name} (${result.persona}, ${result.scope} scope)`,
 					`folder: ${result.dir}`,
 					...result.files.map((f) => `  ${f}`),
+					...(result.binding
+						? [
+								`binding: ${result.binding.path}`,
+								...result.binding.content
+									.trimEnd()
+									.split('\n')
+									.map((l) => `  ${l}`),
+							]
+						: []),
 					'',
 				].join('\n'),
 			)
@@ -185,9 +212,9 @@ function run(argv: string[], io: Io) {
 }
 
 /** Run the CLI and return its exit code. */
-export function main(argv: string[], io: Io): number {
+export async function main(argv: string[], io: Io): Promise<number> {
 	try {
-		run(argv, io)
+		await run(argv, io)
 		return 0
 	} catch (error) {
 		if (error instanceof UsageError || (error as { code?: string }).code?.startsWith('ERR_PARSE_ARGS')) {
@@ -204,7 +231,7 @@ export function main(argv: string[], io: Io): number {
 
 /* The bundle lives at <plugin>/skills/guild/scripts/civitas.mjs. */
 if (process.argv[1]?.endsWith('civitas.mjs')) {
-	process.exitCode = main(process.argv.slice(2), {
+	process.exitCode = await main(process.argv.slice(2), {
 		out: (text) => process.stdout.write(text),
 		err: (text) => process.stderr.write(text),
 		cwd: process.cwd(),

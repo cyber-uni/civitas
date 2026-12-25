@@ -16,6 +16,8 @@ export interface RenderOptions {
 	readonly name: string
 	/** Give the skill a triggering description instead of making it name-only. */
 	readonly auto: boolean
+	/** The reference that binds the automaton to an interface, recorded so a decommission finds it. */
+	readonly binding?: string | undefined
 }
 
 /** An automaton name follows the Agent Skills `name` rule: lowercase letters, digits, and single hyphens, up to 64. */
@@ -54,6 +56,7 @@ export function renderAutomaton(pluginRoot: string, persona: Persona, options: R
 		'persona-version': persona.version,
 	}
 	if (persona.references.length > 0) metadata.references = persona.references.join(' ')
+	if (options.binding !== undefined) metadata.binding = options.binding
 	const data: Record<string, unknown> = {
 		name: options.name,
 		description: automatonDescription(persona, options.auto),
@@ -93,6 +96,8 @@ export interface Automaton {
 	/** The standards the automaton loads, from `metadata.references`. */
 	readonly references: readonly string[]
 	readonly auto: boolean
+	/** The reference `commission --for` wrote with it, from `metadata.binding`. */
+	readonly binding?: string
 }
 
 function readAutomaton(dir: string, scope: Scope): Automaton | undefined {
@@ -109,6 +114,7 @@ function readAutomaton(dir: string, scope: Scope): Automaton | undefined {
 		personaVersion: String(metadata['persona-version'] ?? ''),
 		references: typeof metadata.references === 'string' ? metadata.references.split(/\s+/).filter(Boolean) : [],
 		auto: data['disable-model-invocation'] !== true,
+		...(typeof metadata.binding === 'string' && { binding: metadata.binding }),
 	}
 }
 

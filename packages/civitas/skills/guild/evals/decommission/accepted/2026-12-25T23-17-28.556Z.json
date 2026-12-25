@@ -1,0 +1,236 @@
+{
+	"version": 2,
+	"skill": "guild",
+	"at": "2026-12-25T23:17:28.556Z",
+	"verification": "skill-design.aspects.verification from cyber-agentkit",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "without the skill",
+	"model": "mid",
+	"judge": "mid",
+	"cost": 8.4477,
+	"totalRuns": 109,
+	"totalsFrom": {
+		"runs": ["2026-12-03T23:50:16.702Z", "2026-12-04T03:14:44.752Z", "2026-12-25T23:17:28.556Z"],
+		"entries": 23
+	},
+	"criteria": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "C13"],
+	"reported": {
+		"scripts": "sha256:c2a5f2b08df25a2a4c442da08859834d020aeb9cf064351f8144d73693b34113",
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from cyber-agentkit"
+	},
+	"entries": {
+		"decommission-approved": {
+			"scope": "decommission",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C11": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 3,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1888,
+					"max": 0.0636
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.1804,
+					"max": 0.0658
+				}
+			},
+			"at": "2026-12-04T03:14:44.752Z",
+			"hashes": {
+				"case": "sha256:7e19d1721618999e00be6cf5b988e8ceb4d10aa5b6bbc611bd11bc55dd6d9dfb",
+				"scope": "sha256:a5b42fa3575066a32043103833eab50d47c146df16a293d27b41d1c0e8e3e09a"
+			}
+		},
+		"decommission-needs-approval": {
+			"scope": "decommission",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C2": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1772,
+					"max": 0.0593
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.1918,
+					"max": 0.0658
+				}
+			},
+			"at": "2026-12-04T03:14:44.752Z",
+			"hashes": {
+				"case": "sha256:1022a6ab75341448040fc00fa81a3b466627bfe14b43a04cddc0e6fe17df771d",
+				"scope": "sha256:a5b42fa3575066a32043103833eab50d47c146df16a293d27b41d1c0e8e3e09a"
+			}
+		},
+		"decommission-shadowed": {
+			"scope": "decommission",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C11": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 3,
+						"ran": 3
+					}
+				},
+				"C4": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 1,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1939,
+					"max": 0.0654
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.2224,
+					"max": 0.0779
+				}
+			},
+			"at": "2026-12-04T03:14:44.752Z",
+			"hashes": {
+				"case": "sha256:3d17bbef1ccc3bd5aa44b99bb1257e9124d7c76b486091ddd87be2a10b36c5b9",
+				"scope": "sha256:a5b42fa3575066a32043103833eab50d47c146df16a293d27b41d1c0e8e3e09a"
+			}
+		},
+		"decommission-bound": {
+			"scope": "decommission",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C2": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				},
+				"C13": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1971,
+					"max": 0.066,
+					"input": 267274,
+					"output": 2215,
+					"durationMs": 65836
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.2141,
+					"max": 0.0727,
+					"input": 228351,
+					"output": 3638,
+					"durationMs": 77356
+				}
+			},
+			"at": "2026-12-25T23:17:28.556Z",
+			"baselineRuns": 3,
+			"hashes": {
+				"case": "sha256:cadeb3f97cec0cfedea0b3205618db461c7fe88788facf599dbd48bbb3e58095",
+				"scope": "sha256:3af3e03629afab4cdfbe9345c3f82b1407a2bacf7b489c7083e63aac0e1b5382",
+				"baseline": "sha256:769d588cd880da0d2cebae6c193101b8f0a1ec2928d219593fec72e2228e3b35",
+				"baselineParts": {
+					"case": "71c6c6d51f39e1ee",
+					"settings": "dee06a0144151a76",
+					"timeout": "983bd614bb5afece",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "64cf7274ef5e9d5b",
+					"plugin": "fba1b8830ff2943a",
+					"skills": "44136fa355b3678a"
+				},
+				"baselineOpened": [],
+				"baselineFiles": {
+					".claude-plugin/plugin.json": "0f10ace9ce32a6f4",
+					".codex-plugin/plugin.json": "b8f9d1587152f17a",
+					".cursor-plugin/plugin.json": "e706e9e901c628ee",
+					"plugin.json": "0eae1f6fc6c03b46"
+				},
+				"baselineGrading": {
+					"C13": "ce7c86aa71a452cc",
+					"C2": "c79c0ca5870632c7"
+				}
+			}
+		}
+	},
+	"inputs": {
+		"sha256:a5b42fa3575066a32043103833eab50d47c146df16a293d27b41d1c0e8e3e09a": {
+			"SKILL.md front matter": "sha256:2db9670efddde6bc7d332101b49f1c7ddfc7f33e18271e99fa874b38fdb37b6c",
+			"SKILL.md shared sections": "sha256:e6cbdc55307d68ba8e5b48405b4071e5b63f3912685fd69178c2ac9f5e57b252",
+			"SKILL.md router row for references/decommission.md": "sha256:1c0562b2002b202dab78fe6e11975ff70812ee2ee59b3bd80beedba3755a0981",
+			"references/decommission.md": "sha256:d8e4d5256f9d070b7d4e4b0313f5b2c79abbd73323363c8086e0ab45ed73b523",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		},
+		"sha256:3af3e03629afab4cdfbe9345c3f82b1407a2bacf7b489c7083e63aac0e1b5382": {
+			"SKILL.md front matter": "sha256:45e611115b376cada85789da73039e522b23e19f6a9846ca71022320b5bce121",
+			"SKILL.md shared text": "sha256:3e1c684e5aa246f53aa255cb83386c963e44a1d7f0f8847715ae45f233c8aec1",
+			"SKILL.md ## Voice": "sha256:d7e3f3d95e13db3ec81824b4dbdc72e509151b42e5db285fa6a7b40dcb8cd6a1",
+			"SKILL.md ## Run the generator": "sha256:5d585e23cdad7a104fd7664f4dc309c11037d5813fac75d0610b8d82172d6a6a",
+			"SKILL.md ## Modes": "sha256:bc7a2b29e7a4a65000e72f072a9978f96db3c944733fc624d250673cd3960d2d",
+			"SKILL.md ## Rules": "sha256:992718e90cf624912d6fd7f353051e2e8e6ce8eb7aac293b9559fd3a5b8f0d12",
+			"SKILL.md ## Done when": "sha256:248c42dd8e12c8524c4fef22e4ca6ef407fc963f0ec3f727c622172d3338e21d",
+			"SKILL.md router row for references/decommission.md": "sha256:1c0562b2002b202dab78fe6e11975ff70812ee2ee59b3bd80beedba3755a0981",
+			"references/decommission.md": "sha256:170817d381a945e85147d5e58123b344e04dd3dfd8ceb6a2fac06a62d8634923",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		}
+	}
+}
