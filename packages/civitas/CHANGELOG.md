@@ -1,5 +1,17 @@
 # civitas
 
+## 0.2.0
+
+### Minor Changes
+
+- c9f9f38: Add the `usability-reviewer` persona. It has fresh reviewers of three model tiers meet a product as first-time users,
+  kept away from the project's code, specifications, and agent instructions, and reports whether they understood what the
+  product is, where they guessed wrong, and what to rename, move, or add.
+
+### Patch Changes
+
+- 274f976: Correct the install steps in the readme: the `cyber-uni` marketplace does not list civitas yet, so load it from a clone, and link the new documentation site.
+
 ## 0.1.3
 
 ### Patch Changes
