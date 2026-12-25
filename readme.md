@@ -14,25 +14,19 @@ the `guild` skill, customizing standards, and every persona. The plugin's design
 
 ## Install
 
-The `cyber-uni` marketplace does not list civitas yet. In Claude Code, install the plugin it
-depends on, then load civitas from a clone:
+In Claude Code:
 
 ```text
 /plugin marketplace add cyber-uni/marketplace
-/plugin install cyber-agentkit@cyber-uni
+/plugin install civitas@cyber-uni
 ```
 
-```sh
-git clone https://github.com/cyber-uni/civitas.git ~/civitas
-claude --plugin-dir ~/civitas/packages/civitas
-```
+This also installs the [cyber-agentkit](https://github.com/cyber-uni/cyber-agentkit) plugin: an
+automaton loads its standards with cyber-agentkit's `reference` skill, and falls back to the copies
+in its own folder when that skill is not installed.
 
 For other harnesses, see
 [Install](https://cyber-uni.github.io/civitas/guild/install/).
-
-civitas depends on the [cyber-agentkit](https://github.com/cyber-uni/cyber-agentkit) plugin: an
-automaton loads its standards with cyber-agentkit's `reference` skill, and falls back to the copies
-in its own folder when that skill is not installed.
 
 ## Use
 
