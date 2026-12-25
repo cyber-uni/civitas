@@ -128,6 +128,9 @@ sources:
 The body has the sections the generator places in the automaton: Identity, Domain, Decisions,
 Boundaries, and Output.
 
+`sources` lists where a collected persona came from. A persona written for civitas, with nothing
+collected from the web, has `sources: []`.
+
 ## Standards (customization references)
 
 Personas share reference names wherever their concerns overlap, so a single customization
@@ -163,9 +166,27 @@ A concern used by only one persona stays in that persona until a second persona 
 | `code-reviewer`: reviews a change against the chosen standards | `civitas.engineering-principles` `civitas.design-patterns` `civitas.review-criteria` |
 | `security-reviewer`: reviews a change for security defects | `civitas.security-baseline` |
 | `technical-writer`: documentation | `civitas.docs-standard` |
+| `usability-reviewer`: has fresh reviewers meet a product as first-time users, and reports what they understood, where they guessed wrong, and what to rename, move, or add | none |
 
 The `orchestrator` works within one session. Dispatching across sessions and projects is the
 cyberfleet Operator's job, and the persona says so in its Boundaries.
+
+## Usability review
+
+The `usability-reviewer` persona runs the review of
+[civitas#17](https://github.com/cyber-uni/civitas/issues/17). Tests, code reviews, and spec
+judges all know what a name was meant to say, so none of them catches a misleading one. Decided on
+2026-12-25:
+
+- **It is a persona in the Guild.** civitas adds no `/oracle` command, router skill, or second
+  shipped skill for it. The command is the commissioned skill itself, and a user who wants another
+  name commissions it with `--as`.
+- **Its id is `usability-reviewer`.** The persona runs the review; it is not itself the first-time
+  user. The first-time users are fresh reviewers it dispatches.
+- **Noticing that a review is due is out of scope.** The persona does not watch changes. It runs
+  when a person or a workflow asks.
+
+The reviewers' brief stays in the persona, since no other persona needs it.
 
 ## Related work outside this repository
 
