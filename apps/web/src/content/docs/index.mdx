@@ -1,0 +1,41 @@
+---
+title: civitas
+description: The Guild, a catalog of personas for agent-driven software development, commissioned into your repository as skills.
+template: splash
+hero:
+  tagline: A guild of personas for agent-driven software development. Pick one, commission it into your repository as a skill, and set the standards it works to.
+  image:
+    alt: ''
+    dark: ../../assets/civitas-dark.svg
+    light: ../../assets/civitas-light.svg
+  actions:
+    - text: Install
+      link: /civitas/guild/install/
+      icon: right-arrow
+    - text: Browse the personas
+      link: /civitas/personas/
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components'
+
+## The plugin
+
+The civitas plugin ships the **Guild**: a catalog of personas, such as a code reviewer or a software
+architect, and one skill, `guild`, that serves it.
+
+<CardGrid>
+	<LinkCard title="What it is and is not" href="/civitas/guild/" description="Personas, automatons, and standards." />
+	<LinkCard title="The guild skill" href="/civitas/guild/modes/" description="Browse, recommend, commission, customize, refit, roster, decommission." />
+	<LinkCard title="Persona catalog" href="/civitas/personas/" description="Every persona, in full, with its sources." />
+	<LinkCard title="Customize standards" href="/civitas/guild/customize/" description="Make a persona work your way." />
+</CardGrid>
+
+## The design
+
+civitas is also the name of the design behind the cyber-uni packages: the layers, vocabulary, and
+rules they follow to fit together. Nothing installs the design, and the plugin is one package in it.
+
+<CardGrid>
+	<LinkCard title="What is civitas" href="/civitas/design/" description="The problem, the shape of the answer, and what it is not." />
+</CardGrid>

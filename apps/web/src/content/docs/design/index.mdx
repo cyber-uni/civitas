@@ -1,0 +1,91 @@
+---
+title: What is civitas, the design
+description: Civitas, the design behind the cyber-uni packages. The problem it addresses, the shape of the answer, and what it deliberately is not.
+---
+
+import lightMark from '../../../assets/civitas-light.svg'
+import darkMark from '../../../assets/civitas-dark.svg'
+
+<p>
+	<img class="dark:sl-hidden" src={lightMark.src} width="96" height="96" alt="The civitas mark: three citizens, the front one an agent whose head is the AI spark" />
+	<img class="light:sl-hidden" src={darkMark.src} width="96" height="96" alt="The civitas mark: three citizens, the front one an agent whose head is the AI spark" />
+</p>
+
+Latin has two words for a city. The *urbs* is its walls and buildings. The *civitas* is its
+citizens: the community that governs itself and builds things together. Civitas is the
+second kind of city, for AI coding agents. It is one system, made of separate packages, in
+which agents are dispatched to work, run in their own sessions, talk to each other and to
+you, and leave every repository in a settled state.
+
+Civitas is a design. Nothing installs the design: it is the set of layers, vocabulary, and
+rules that the packages follow so they fit together. The civitas repository also holds a
+[plugin named civitas](/civitas/guild/), the Guild of personas, which is published to npm as
+[`civitas`](https://www.npmjs.com/package/civitas)
+([decision 0015](https://cyber-uni.github.io/decisions/0015-civitas-names-a-plugin/)). The plugin is one package in the
+design, not the design packaged: installing it does not install the layers, vocabulary, or
+rules.
+[cyber-uni](https://cyber-uni.github.io/about/) is the organization those packages are moving to. Each one keeps the
+name it ships under ([decision 0009](https://cyber-uni.github.io/decisions/0009-cyber-uni-home/)).
+[Components](https://cyber-uni.github.io/components/) lists them all.
+
+## The problem
+
+One agent in one terminal works well. The trouble starts when you want several:
+
+- **Work spans more than one session.** A change in one repository turns out to need a
+  change in another. Today you find the other pane, or start a session there, and carry the
+  context across by hand.
+- **Reports go to the wrong place.** When agents spawn other agents, the result has to come
+  back to someone who can act on it, even if the session that started the work has gone.
+- **Conversations vanish.** What agents decided, asked, and answered lives in transcripts
+  that end with the session.
+- **Repositories drift.** A fix lands in the code while the specification, docs, and
+  tickets around it still describe the old behaviour.
+
+## The shape of the answer
+
+Four concerns, each in its own layer, each usable on its own:
+
+| Layer | Answers | Packages |
+| --- | --- | --- |
+| Fleet | Who does the work, and who owns which part of it | `cyberfleet` |
+| Runtime | Starting, stopping, and waking agent sessions | `cyberlegion`, `cyber-mux` |
+| Communication | Where agents and people talk, durably | `cynapse` |
+| Process | How a change reaches a settled, consistent repository | `cyber-truss`, `cyber-sdd` |
+
+Systems of record stay where they are. Issues stay in GitHub, tasks in Asana or Linear.
+Civitas refers to them and writes back what their readers need to see, and never copies
+them.
+
+[Layers](/civitas/design/layers/) sets out who owns what and which way the dependencies point.
+
+## Civitas and truss
+
+Truss is a separate design idea: the convergence layer, the lattice that holds a
+repository in its settled state across every change. Civitas places it in the process
+layer, and leaves its model to truss. Truss keeps its own repository, `cyber-truss`, and
+its own documentation at [cyberuni.github.io/cyber-truss](https://cyberuni.github.io/cyber-truss/).
+
+## What it is not
+
+- **Not an MCP server and not a daemon.** State lives on the filesystem and in local
+  stores. Agents act through command-line tools and skills.
+- **Not tied to one harness.** Claude Code, Cursor, and Codex all take part.
+- **Not one package.** Each layer ships separately, so you can take the runtime without the
+  fleet, or the communication channels without the runtime. See
+  [Using parts on their own](/civitas/design/independent-use/).
+
+## Where it came from
+
+The packages were built in [cyberuni](https://github.com/cyberuni), where the first four
+(`cyber-mux`, `cyber-truss`, `cyberlegion`, `cyberfleet`) were called the Agentic
+Development Life Cycle stack. The whole system was first named cyber-arcology, after the
+single structure that holds a city. It was renamed cyber-civitas because what holds it
+together is the community, not the building.
+
+[Decision 0006](https://cyber-uni.github.io/decisions/0006-uni-prefix-and-cyberuni-agent-home/) retired cyber-civitas
+and cyber-arcology as brands, and chose the `uni-` prefix and the cyberuni-agent
+organization for the agent plugins. [Decision 0008](https://cyber-uni.github.io/decisions/0008-spikyuni-home/) moved that
+organization to spikyuni. [Decision 0009](https://cyber-uni.github.io/decisions/0009-cyber-uni-home/) moved it to
+cyber-uni and retired the `uni-` prefix: the plugins keep their cyber-* names. The design
+keeps the name civitas. Most repositories still live in cyberuni until each one moves.

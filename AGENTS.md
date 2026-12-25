@@ -21,16 +21,24 @@ Change the design there first, then the code.
 | `packages/civitas/src/` | yes, the generator's TypeScript source; not shipped |
 | `packages/civitas/skills/guild/scripts/civitas.mjs` | derived by `pnpm plugin:build` from `src/cli.ts` |
 | `packages/civitas/.claude-plugin/`, `.cursor-plugin/`, `.codex-plugin/` | derived by `pnpm plugin:build`, never hand-edited |
+| `apps/web/` | yes, the documentation site; private |
+| `apps/web/src/content/docs/personas/`, `standards/` | derived by `pnpm site:generate`, never hand-edited |
 
 After editing `plugin.json`, `skills/`, or `src/`, run `pnpm plugin:build` and commit the derived
 files with the change. `pnpm plugin:check` (part of `pnpm verify`) fails when a derived file drifted.
 
+After editing `guild/` or `references/`, run `pnpm site:generate` and commit the pages.
+`pnpm site:check` (part of `pnpm verify`) fails when they drifted, or when a mode of the `guild`
+skill has no page under `apps/web/src/content/docs/guild/modes/`.
+
 ## Commands
 
 ```bash
-pnpm verify        # biome, plugin build check, manifest validation, typecheck, tests, knip
+pnpm verify        # biome, plugin build check, manifest validation, site check and build, typecheck, tests, knip
+pnpm build         # build the documentation site and check its internal links
 pnpm plugin:build  # derive the vendor manifests and bundle the generator
 pnpm civitas test  # the plugin package's tests
+pnpm site:generate # write the persona and standards pages
 ```
 
 ## Rules

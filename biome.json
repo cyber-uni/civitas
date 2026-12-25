@@ -6,11 +6,18 @@
 			"!**/dist",
 			"!**/node_modules",
 			"!**/.turbo",
+			"!**/.astro",
 			"!**/.claude/settings.local.json",
 			"!packages/civitas/skills/*/scripts/*.mjs",
 			"!**/evals/**/expected.json",
 			"!.agents/skill-design",
 			"!.agents/cyberlegion"
 		]
-	}
+	},
+	"overrides": [
+		{
+			"includes": ["**/*.astro"],
+			"linter": { "rules": { "correctness": { "noUnusedVariables": "off", "noUnusedImports": "off" } } }
+		}
+	]
 }

@@ -1,0 +1,21 @@
+name: deploy-pages
+
+# Publishes apps/web to https://cyber-uni.github.io/civitas/, through the root of the gh-pages branch.
+# Pages serves it once the repository's Pages source is "Deploy from a branch: gh-pages /".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  deploy:
+    uses: repobuddy/.github/.github/workflows/pnpm-pages-deploy.yml@v2
+    permissions:
+      # Pushes to the gh-pages branch.
+      contents: write
+    with:
+      publish-dir: apps/web/dist
+      build-command: pnpm --filter web build
+      node-version: '24'
