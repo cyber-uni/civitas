@@ -188,6 +188,37 @@ judges all know what a name was meant to say, so none of them catches a misleadi
 
 The reviewers' brief stays in the persona, since no other persona needs it.
 
+## Use by other skills
+
+Status: designed, not built. Decided on 2026-12-25.
+
+A skill or workflow of another plugin, such as cyber-sdd, can have an automaton do part of its work
+without knowing that it comes from civitas, or its name. The automaton's name cannot be the link:
+the user picks it with `--as`, and another skill may do the same job.
+
+The link is a cyber-agentkit
+[interface](https://cyber-uni.github.io/cyber-agentkit/reference-system/interfaces/):
+
+| Who | Holds | Knows |
+| --- | --- | --- |
+| The consumer, such as cyber-sdd | The interface, such as `sdd.reviews`: when the work is due, and what to send | Its own interface |
+| The repository or user | The **binding**: a reference that implements the interface and names the skill that does the work | Both |
+| The persona | The work itself | Neither |
+
+- **The consumer owns the interface.** It knows when the work is due and what it needs back. Its
+  interface lists a string `skill` under `frontmatter`, which names the skill to run. With no
+  binding, the consumer goes on without that work and says so.
+- **`commission <id> --for <interface>` writes the binding,** with the automaton's actual name, at
+  the scope it commissions to. `decommission` removes the binding it wrote. The generator reads any
+  interface it is given and contains no consumer's name. It refuses one that does not list `skill`.
+- **`--for` implies `--auto`.** An agent cannot invoke a name-only skill. The cost is that the
+  automaton can also trigger on its own.
+- **A binding is not tied to civitas.** A user can write one by hand for any skill.
+
+To settle in the build: where the text of an interface's required sections comes from, since the
+generator writes no prose of its own, and what happens to a binding the user has edited when its
+automaton is decommissioned.
+
 ## Documentation site
 
 `apps/web` is the plugin's documentation site, served at
@@ -205,5 +236,7 @@ The reviewers' brief stays in the persona, since no other persona needs it.
   update to each "nothing installs civitas" line.
 - **cyberplace:** the Tavern storefront lists marketplace plugins tagged `crew`. It should also
   list the Guild's personas, read from `guild/`.
+- **cyber-sdd:** an interface for the reviews its implement workflow asks for, so a repository can
+  bind `usability-reviewer` or any other skill to it.
 - **cyberfleet:** its Crimp and Mechanic pages describe skills that were never built. Crimp, if
   built, recruits crew by commissioning automatons from the Guild.
