@@ -37,7 +37,7 @@ reviewer", "show the automatons here", "refit my code reviewer". It runs the bun
 ```sh
 node <plugin>/skills/guild/scripts/civitas.mjs persona list [query]
 node <plugin>/skills/guild/scripts/civitas.mjs persona show <id>
-node <plugin>/skills/guild/scripts/civitas.mjs commission <id> [--as <name>] [--scope repo|user] [--auto] [--dry-run]
+node <plugin>/skills/guild/scripts/civitas.mjs commission <id> [--as <name>] [--scope repo|user] [--auto] [--for <interface> [--sections <file>]] [--dry-run]
 node <plugin>/skills/guild/scripts/civitas.mjs roster
 node <plugin>/skills/guild/scripts/civitas.mjs refit <name> [--dry-run]
 node <plugin>/skills/guild/scripts/civitas.mjs decommission <name> [--dry-run]
@@ -45,7 +45,9 @@ node <plugin>/skills/guild/scripts/civitas.mjs decommission <name> [--dry-run]
 
 `commission` writes a skill into the folder the running harness reads skills from (such as
 `.claude/skills/` in Claude Code), or `.agents/skills/` when it cannot tell the harness. The
-subagent form (`--form agent`) is not supported yet.
+subagent form (`--form agent`) is not supported yet. `--for <interface>` also writes a binding, so a skill
+of another plugin can use the automaton; see
+[Let another skill use it](https://cyber-uni.github.io/civitas/guild/modes/commission/#let-another-skill-use-it).
 
 ## Development
 

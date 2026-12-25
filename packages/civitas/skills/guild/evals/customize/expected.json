@@ -1,16 +1,22 @@
 {
 	"version": 2,
 	"skill": "guild",
-	"at": "2026-12-04T03:14:44.752Z",
+	"at": "2026-12-25T23:22:47.190Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "without the skill",
-	"model": "sonnet",
-	"judge": "sonnet",
-	"cost": 6.3709,
-	"totalRuns": 93,
-	"durationMs": 294935,
+	"model": "mid",
+	"judge": "mid",
+	"cost": 8.4674,
+	"totalRuns": 108,
+	"totalsFrom": {
+		"runs": [
+			"2026-12-25T23:17:28.556Z",
+			"2026-12-25T23:22:47.190Z"
+		],
+		"entries": 22
+	},
 	"criteria": [
 		"C1",
 		"C2",
@@ -22,10 +28,12 @@
 		"C8",
 		"C9",
 		"C10",
-		"C11"
+		"C11",
+		"C12",
+		"C13"
 	],
 	"reported": {
-		"scripts": "sha256:9a26894060f9b605ad14306936eaa175256fd419cad224f519845cdf734bc811",
+		"scripts": "sha256:25c7845481e33a26f6332fb61a0a56d6620e3326fe998a0e6e94343b782761d1",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from cyber-agentkit"
 	},
@@ -46,30 +54,69 @@
 					}
 				}
 			},
-			"model": "sonnet",
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.4406,
-					"max": 0.152
+					"total": 0.4638,
+					"max": 0.1561,
+					"input": 636530,
+					"output": 7405,
+					"durationMs": 174608
 				},
 				"baseline": {
 					"runs": 3,
-					"total": 0.4589,
-					"max": 0.1621
+					"total": 0.4579,
+					"max": 0.1641,
+					"input": 537391,
+					"output": 7654,
+					"durationMs": 146499
 				}
 			},
-			"at": "2026-12-03T23:50:16.702Z",
+			"at": "2026-12-25T23:17:28.556Z",
+			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:b630a4a8b925defb17c496d319e79dc5a3355a027b5f1c84e707fcfc575cf4a9",
-				"scope": "sha256:3bb4f944c3e6dcf8eea0982358aa49657a8b2b5fd01cd5e1dde6387b936af62b"
+				"scope": "sha256:81088f0a4cd85ae7c0c1c24aece371cf1561453c67c9d8dd87257306c835056e",
+				"baseline": "sha256:a8eb08c6638c29ed26bc178de513aafba37a2cd0c8d1ed4720f47a7e05c69f3e",
+				"baselineParts": {
+					"case": "8557823f74fcc541",
+					"settings": "dee06a0144151a76",
+					"timeout": "983bd614bb5afece",
+					"harness": "d84da32b9aa10a02",
+					"provider": "e7f6c011776e8db7",
+					"sandbox": "05c211c6480a50fa",
+					"model": "4667d7dec2710bfc",
+					"judge": "74234e98afe7498f",
+					"plugin": "fba1b8830ff2943a",
+					"skills": "2380bca122cd5f1a"
+				},
+				"baselineSkills": {
+					"reference": "none"
+				},
+				"baselineOpened": [],
+				"baselineFiles": {
+					".claude-plugin/plugin.json": "0f10ace9ce32a6f4",
+					".codex-plugin/plugin.json": "b8f9d1587152f17a",
+					".cursor-plugin/plugin.json": "e706e9e901c628ee",
+					"plugin.json": "0eae1f6fc6c03b46"
+				},
+				"baselineGrading": {
+					"C7": "f129d968132d22a1"
+				}
 			}
 		}
 	},
 	"inputs": {
-		"sha256:3bb4f944c3e6dcf8eea0982358aa49657a8b2b5fd01cd5e1dde6387b936af62b": {
-			"SKILL.md front matter": "sha256:2db9670efddde6bc7d332101b49f1c7ddfc7f33e18271e99fa874b38fdb37b6c",
-			"SKILL.md shared sections": "sha256:e6cbdc55307d68ba8e5b48405b4071e5b63f3912685fd69178c2ac9f5e57b252",
+		"sha256:81088f0a4cd85ae7c0c1c24aece371cf1561453c67c9d8dd87257306c835056e": {
+			"SKILL.md front matter": "sha256:45e611115b376cada85789da73039e522b23e19f6a9846ca71022320b5bce121",
+			"SKILL.md shared text": "sha256:3e1c684e5aa246f53aa255cb83386c963e44a1d7f0f8847715ae45f233c8aec1",
+			"SKILL.md ## Voice": "sha256:d7e3f3d95e13db3ec81824b4dbdc72e509151b42e5db285fa6a7b40dcb8cd6a1",
+			"SKILL.md ## Run the generator": "sha256:5d585e23cdad7a104fd7664f4dc309c11037d5813fac75d0610b8d82172d6a6a",
+			"SKILL.md ## Modes": "sha256:bc7a2b29e7a4a65000e72f072a9978f96db3c944733fc624d250673cd3960d2d",
+			"SKILL.md ## Rules": "sha256:992718e90cf624912d6fd7f353051e2e8e6ce8eb7aac293b9559fd3a5b8f0d12",
+			"SKILL.md ## Done when": "sha256:248c42dd8e12c8524c4fef22e4ca6ef407fc963f0ec3f727c622172d3338e21d",
 			"SKILL.md router row for references/customize.md": "sha256:e08efd0220f8def12ee8ba9ac8151043ba8c74df756c8f52a4e1aba346c41470",
 			"references/customize.md": "sha256:242642d8c85622330755c9152dec9b1deb63beece4638d481001991a873f5bdc",
 			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"

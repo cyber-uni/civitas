@@ -42,10 +42,10 @@ function frontmatter(file: string) {
 	return parse(match[1] as string) as Record<string, unknown>
 }
 
-function cli(argv: string[], options: Partial<Io> = {}) {
+async function cli(argv: string[], options: Partial<Io> = {}) {
 	let out = ''
 	let err = ''
-	const code = main(argv, {
+	const code = await main(argv, {
 		out: (text) => {
 			out += text
 		},
@@ -77,8 +77,8 @@ describe('persona list', () => {
 		expect(personaList(ctx, 'review testing').personas).toEqual([])
 	})
 
-	it('prints a compact line per persona', () => {
-		const { code, out, err } = cli(['persona', 'list', 'review'])
+	it('prints a compact line per persona', async () => {
+		const { code, out, err } = await cli(['persona', 'list', 'review'])
 		expect(code).toBe(0)
 		expect(out).toBe('code-reviewer | Code reviewer | Reviews a change against the chosen standards.\n')
 		expect(err).toContain('warning: persona broken')
@@ -97,8 +97,8 @@ describe('persona show', () => {
 		])
 	})
 
-	it('fails on an unknown persona', () => {
-		const { code, err } = cli(['persona', 'show', 'nobody'])
+	it('fails on an unknown persona', async () => {
+		const { code, err } = await cli(['persona', 'show', 'nobody'])
 		expect(code).toBe(1)
 		expect(err).toContain('no persona nobody')
 	})
@@ -183,18 +183,18 @@ describe('commission', () => {
 		expect(() => commission(ctx, 'test-engineer')).toThrow(/does not ship/)
 	})
 
-	it('refuses --form agent with the reason', () => {
-		const { code, err } = cli(['commission', 'code-reviewer', '--form', 'agent'])
+	it('refuses --form agent with the reason', async () => {
+		const { code, err } = await cli(['commission', 'code-reviewer', '--form', 'agent'])
 		expect(code).toBe(1)
 		expect(err).toContain('--form agent is not supported yet')
 		expect(existsSync(join(ctx.repoRoot, '.agents'))).toBe(false)
 	})
 
-	it('reports bad usage with exit 2', () => {
-		expect(cli(['commission']).code).toBe(2)
-		expect(cli(['commission', 'code-reviewer', '--scope', 'team']).code).toBe(2)
-		expect(cli(['commission', 'code-reviewer', '--bogus']).code).toBe(2)
-		expect(cli([]).code).toBe(2)
+	it('reports bad usage with exit 2', async () => {
+		expect((await cli(['commission'])).code).toBe(2)
+		expect((await cli(['commission', 'code-reviewer', '--scope', 'team'])).code).toBe(2)
+		expect((await cli(['commission', 'code-reviewer', '--bogus'])).code).toBe(2)
+		expect((await cli([])).code).toBe(2)
 	})
 })
 
@@ -248,8 +248,8 @@ describe('roster', () => {
 		])
 	})
 
-	it('says when nothing is commissioned', () => {
-		expect(cli(['roster']).out).toBe('no automatons commissioned\n')
+	it('says when nothing is commissioned', async () => {
+		expect((await cli(['roster'])).out).toBe('no automatons commissioned\n')
 	})
 
 	it('skips a skills path that is not a folder, as a sandbox masks one', () => {
@@ -306,9 +306,9 @@ describe('refit', () => {
 		expect(existsSync(join(dir, 'references', 'civitas.review-criteria.default.md'))).toBe(true)
 	})
 
-	it('reports an automaton that is already current', () => {
+	it('reports an automaton that is already current', async () => {
 		commission(ctx, 'code-reviewer')
-		const { code, out } = cli(['refit', 'code-reviewer'])
+		const { code, out } = await cli(['refit', 'code-reviewer'])
 		expect(code).toBe(0)
 		expect(out).toContain('code-reviewer is current with code-reviewer@1.0.0')
 	})
@@ -336,10 +336,10 @@ describe('decommission', () => {
 		expect(existsSync(dir)).toBe(false)
 	})
 
-	it('refuses a skill civitas did not generate', () => {
+	it('refuses a skill civitas did not generate', async () => {
 		mkdirSync(join(ctx.repoRoot, '.agents', 'skills', 'hand-written'), { recursive: true })
 		writeFileSync(join(ctx.repoRoot, '.agents', 'skills', 'hand-written', 'SKILL.md'), '---\nname: hand-written\n---\n')
-		const { code, err } = cli(['decommission', 'hand-written'])
+		const { code, err } = await cli(['decommission', 'hand-written'])
 		expect(code).toBe(1)
 		expect(err).toContain('no automaton hand-written')
 		expect(existsSync(join(ctx.repoRoot, '.agents', 'skills', 'hand-written'))).toBe(true)
@@ -347,20 +347,20 @@ describe('decommission', () => {
 })
 
 describe('--json', () => {
-	it('prints the result as JSON', () => {
-		const { out } = cli(['persona', 'list', '--json'])
+	it('prints the result as JSON', async () => {
+		const { out } = await cli(['persona', 'list', '--json'])
 		expect(JSON.parse(out).personas).toHaveLength(2)
 	})
 })
 
 describe('roster --outdated', () => {
-	it('prints only the automatons whose persona has a newer version', () => {
+	it('prints only the automatons whose persona has a newer version', async () => {
 		commission(ctx, 'code-reviewer')
 		commission(ctx, 'test-engineer')
-		expect(cli(['roster', '--outdated']).out).toBe('no automaton needs a refit\n')
+		expect((await cli(['roster', '--outdated'])).out).toBe('no automaton needs a refit\n')
 		const file = join(ctx.pluginRoot, 'guild', 'code-reviewer', 'persona.md')
 		writeFileSync(file, readFileSync(file, 'utf8').replace('version: 1.0.0', 'version: 1.1.0'))
-		const { out } = cli(['roster', '--outdated'])
+		const { out } = await cli(['roster', '--outdated'])
 		expect(out).toContain('code-reviewer | repo | code-reviewer@1.0.0 | refit to 1.1.0 |')
 		expect(out).not.toContain('test-engineer')
 	})
@@ -391,12 +391,12 @@ describe('sandbox fallback', () => {
 		expect(result.warnings.join('\n')).toMatch(/EACCES.*.*may not load/s)
 	})
 
-	blocked('prints the fallback notice as a warning, and --dry-run keeps the primary path', () => {
+	blocked('prints the fallback notice as a warning, and --dry-run keeps the primary path', async () => {
 		blockClaudeSkills()
-		const dry = cli(['commission', 'code-reviewer', '--dry-run'], { env: claudeEnv })
+		const dry = await cli(['commission', 'code-reviewer', '--dry-run'], { env: claudeEnv })
 		expect(dry.out).toContain(join(ctx.repoRoot, '.claude', 'skills', 'code-reviewer'))
 		expect(dry.err).toBe('')
-		const real = cli(['commission', 'code-reviewer'], { env: claudeEnv })
+		const real = await cli(['commission', 'code-reviewer'], { env: claudeEnv })
 		expect(real.code).toBe(0)
 		expect(real.err).toMatch(/^warning: wrote to .*\.agents\/skills\/code-reviewer instead of .*EACCES/)
 		expect(real.out).toContain(`folder: ${join(ctx.repoRoot, '.agents', 'skills', 'code-reviewer')}`)
@@ -454,7 +454,7 @@ describe('sandbox fallback', () => {
 		expect(decommission(env, 'code-reviewer').dir).toBe(fallback)
 	})
 
-	blocked('when the old copy cannot be removed, refit and decommission act on the fallback copy', () => {
+	blocked('when the old copy cannot be removed, refit and decommission act on the fallback copy', async () => {
 		const { env, old, fallback } = staleCopy(true)
 		try {
 			const refitted = refit(env, 'code-reviewer')
@@ -467,7 +467,7 @@ describe('sandbox fallback', () => {
 			expect(again.diff).toBe('')
 			expect(again.warnings.join('\n')).toContain(`${old} shadows`)
 
-			const dry = cli(['decommission', 'code-reviewer', '--dry-run'], { env: claudeEnv })
+			const dry = await cli(['decommission', 'code-reviewer', '--dry-run'], { env: claudeEnv })
 			expect(dry.code).toBe(0)
 			expect(dry.out).toContain(`folder: ${fallback}`)
 			expect(dry.err).toContain(`warning: ${old}`)

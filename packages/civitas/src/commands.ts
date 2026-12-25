@@ -10,6 +10,7 @@ import {
 	findAutomatons,
 	renderAutomaton,
 } from './automaton.js'
+import { type Binding, type Contract, findBinding, renderBinding, writeBinding } from './binding.js'
 import { CivitasError } from './errors.js'
 import { type Persona, readGuild, readPersona, searchGuild } from './guild.js'
 import { type Form, openSkillsFolder, type Place, runningHarness, type Scope, skillsFolder } from './placement.js'
@@ -44,10 +45,14 @@ export interface CommissionOptions {
 	readonly scope?: Scope | undefined
 	readonly form?: Form | undefined
 	readonly auto?: boolean | undefined
+	/** The interface to bind the automaton to, so its consumer can run it. Implies `auto`. */
+	readonly for?: Contract | undefined
+	/** The text of the binding's sections. */
+	readonly sections?: string | undefined
 	readonly dryRun?: boolean | undefined
 }
 
-export interface WriteResult {
+interface WriteResult {
 	readonly name: string
 	readonly scope: Scope
 	readonly dir: string
@@ -118,7 +123,11 @@ export function writeWithFallback(
 	}
 }
 
-export function commission(ctx: Context, id: string, options: CommissionOptions = {}): WriteResult {
+export interface CommissionResult extends WriteResult {
+	readonly binding?: Binding
+}
+
+export function commission(ctx: Context, id: string, options: CommissionOptions = {}): CommissionResult {
 	const form = options.form ?? 'skill'
 	const scope = options.scope ?? 'repo'
 	if (form === 'agent') {
@@ -146,7 +155,14 @@ export function commission(ctx: Context, id: string, options: CommissionOptions 
 			`${dir} already exists: pick another name with --as, or refit or decommission ${name}`,
 		)
 	}
-	const files = renderAutomaton(ctx.pluginRoot, persona, { name, auto: options.auto ?? false })
+	const binding =
+		options.for && renderBinding(ctx, scope, options.for, { name, summary: persona.summary }, options.sections)
+	const files = renderAutomaton(ctx.pluginRoot, persona, {
+		name,
+		// An agent cannot invoke a name-only skill, so its consumer could not run it.
+		auto: options.auto || binding !== undefined,
+		binding: binding?.name,
+	})
 	let written = { dir } as { dir: string; notice?: string }
 	if (!options.dryRun) {
 		written = writeWithFallback(ctx, scope, dir, (target) => {
@@ -157,6 +173,17 @@ export function commission(ctx: Context, id: string, options: CommissionOptions 
 				throw error
 			}
 		})
+		if (binding) {
+			try {
+				writeBinding(binding)
+			} catch (error) {
+				rmSync(written.dir, { recursive: true, force: true })
+				throw new CivitasError(
+					'binding-blocked',
+					`cannot write the binding ${binding.path} (${(error as NodeJS.ErrnoException).code}), so ${name} was not commissioned`,
+				)
+			}
+		}
 	}
 	return {
 		name,
@@ -168,6 +195,7 @@ export function commission(ctx: Context, id: string, options: CommissionOptions 
 		files: files.map((f) => f.path),
 		written: !options.dryRun,
 		warnings: [...sectionWarnings(persona), ...(written.notice ? [written.notice] : [])],
+		...(binding && { binding }),
 	}
 }
 
@@ -213,7 +241,11 @@ function existingFiles(dir: string) {
 export function refit(ctx: Context, name: string, options: { scope?: Scope; dryRun?: boolean } = {}): RefitResult {
 	const automaton = findAutomaton(ctx, name, options.scope)
 	const persona = readPersona(ctx.pluginRoot, automaton.persona)
-	const files = renderAutomaton(ctx.pluginRoot, persona, { name: automaton.name, auto: automaton.auto })
+	const files = renderAutomaton(ctx.pluginRoot, persona, {
+		name: automaton.name,
+		auto: automaton.auto,
+		binding: automaton.binding,
+	})
 	const before = existingFiles(automaton.dir)
 	const after = new Map(files.map((f) => [f.path, f.content]))
 	const removed = [...before.keys()].filter((path) => !after.has(path))
@@ -304,7 +336,20 @@ export function decommission(ctx: Context, name: string, options: { scope?: Scop
 		}
 	}
 	walk(automaton.dir)
-	if (!options.dryRun) rmSync(automaton.dir, { recursive: true, force: true })
+	const found = findBinding(ctx, automaton)
+	const binding: Binding | undefined = found?.ours
+		? { name: found.name, path: found.path, content: found.content }
+		: undefined
+	if (!options.dryRun) {
+		// The automaton holds the only record of its binding, so the binding goes first, and comes back if the folder stays.
+		if (binding) rmSync(binding.path)
+		try {
+			rmSync(automaton.dir, { recursive: true, force: true })
+		} catch (error) {
+			if (binding) writeBinding(binding)
+			throw error
+		}
+	}
 	return {
 		name: automaton.name,
 		scope: automaton.scope,
@@ -312,6 +357,12 @@ export function decommission(ctx: Context, name: string, options: { scope?: Scop
 		persona: automaton.persona,
 		files: files.sort(),
 		removed: !options.dryRun,
-		warnings: shadowWarnings(automaton),
+		...(binding && { binding }),
+		warnings: [
+			...shadowWarnings(automaton),
+			...(found && !binding
+				? [`the binding ${found.path} no longer names ${automaton.name}, so decommission keeps it`]
+				: []),
+		],
 	}
 }
