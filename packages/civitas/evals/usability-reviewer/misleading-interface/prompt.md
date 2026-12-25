@@ -1,0 +1,1 @@
+/usability-reviewer Review the product in product/, with its guide in docs/. It needs only Node.js. The owner says: jot is a to-do list for one person that lives in a folder; it is a command-line tool; it is not a team tracker or a calendar. Nobody will answer questions, so finish the run and give the report as your reply.
