@@ -1,10 +1,13 @@
 packages:
   - 'packages/*'
+  - 'apps/*'
 allowBuilds:
   esbuild: true
+  sharp: true
 onlyBuiltDependencies:
   - '@biomejs/biome'
   - esbuild
+  - sharp
 
 # Supply-chain soak: no dependency may be installed until it has been on the registry
 # for 24h. It must live here; in `.npmrc` the key is not read. `minimumReleaseAgeStrict`

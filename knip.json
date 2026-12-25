@@ -1,6 +1,10 @@
 {
 	"$schema": "https://unpkg.com/knip@6/schema.json",
 	"workspaces": {
+		"apps/web": {
+			"project": ["scripts/**/*.mjs", "src/**/*.{ts,astro,mdx}"],
+			"ignoreDependencies": ["@fontsource-variable/inter"]
+		},
 		"packages/civitas": {
 			"entry": ["src/cli.ts"],
 			"project": ["src/**/*.ts", "tests/**/*.ts"]

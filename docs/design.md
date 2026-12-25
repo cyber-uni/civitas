@@ -188,6 +188,17 @@ judges all know what a name was meant to say, so none of them catches a misleadi
 
 The reviewers' brief stays in the persona, since no other persona needs it.
 
+## Documentation site
+
+`apps/web` is the plugin's documentation site, served at
+[cyber-uni.github.io/civitas](https://cyber-uni.github.io/civitas/). Decided on 2026-12-25:
+
+- The persona catalog and the standards pages are generated from `guild/` and `references/` and
+  committed, so adding a persona edits no page. CI fails when they drifted.
+- The site also explains civitas the design, under `design/`, brought from cyber-uni.github.io.
+  The two stay apart, as
+  [decision 0015](https://cyber-uni.github.io/decisions/0015-civitas-names-a-plugin/) says.
+
 ## Related work outside this repository
 
 - **cyber-uni.github.io:** a decision that civitas, the design, also names this plugin, and an

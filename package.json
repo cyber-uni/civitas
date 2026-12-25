@@ -13,9 +13,11 @@
 		"plugin:validate": "universal-plugin plugin validate --root packages/civitas",
 		"prepare": "husky",
 		"release": "changeset publish",
+		"site:check": "pnpm --filter web check:generated",
+		"site:generate": "pnpm --filter web generate",
 		"test": "turbo run test",
 		"typecheck": "turbo run typecheck",
-		"verify": "pnpm check && pnpm plugin:check && pnpm plugin:validate && turbo run build typecheck test && pnpm knip",
+		"verify": "pnpm check && pnpm plugin:check && pnpm plugin:validate && pnpm site:check && turbo run build typecheck test && pnpm knip",
 		"version": "changeset version && universal-plugin publish sync-version --root packages/civitas && pnpm plugin:build"
 	},
 	"devDependencies": {
