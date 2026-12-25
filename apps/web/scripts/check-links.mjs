@@ -27,13 +27,21 @@ function target(pathname) {
 	return existsSync(index) ? index : undefined
 }
 
+// An element's link, or a script or style element with its body, so that no text inside one is read as
+// markup. The canonical link is skipped: on the 404 page it names a page the build does not write.
+const ELEMENT = /(<(script|style)\b[^>]*>)[\s\S]*?<\/\2>|<link rel="canonical"[^>]*>|(<[a-z][^>]*>)/g
+
+function linksIn(html) {
+	return [...html.matchAll(ELEMENT)].flatMap(([, opening, , tag]) => {
+		const link = /\s(?:href|src)="([^"]*)"/.exec(opening ?? tag ?? '')
+		return link ? [link[1]] : []
+	})
+}
+
 const broken = []
 let checked = 0
 for (const page of pages) {
-	const html = readFileSync(path.join(dist, page), 'utf8').replace(
-		/<(script|style)\b[\s\S]*?<\/\1>|<link rel="canonical"[^>]*>/g,
-		'',
-	)
+	const html = readFileSync(path.join(dist, page), 'utf8')
 	const from = new URL(
 		`${BASE}/${page
 			.split(path.sep)
@@ -41,14 +49,15 @@ for (const page of pages) {
 			.replace(/index\.html$/, '')}`,
 		ORIGIN,
 	)
-	for (const [, raw] of html.matchAll(/<[a-z][^>]*?\s(?:href|src)="([^"]*)"/g)) {
+	for (const raw of linksIn(html)) {
 		const url = new URL(raw.replaceAll('&amp;', '&'), from)
 		if (url.origin !== ORIGIN) continue
 		// The umbrella site serves the rest of this origin; this site owns only what is under BASE.
 		// A link that starts with `/` but not BASE is almost always a forgotten prefix.
 		const inSite = url.pathname === BASE || url.pathname.startsWith(`${BASE}/`)
 		if (!inSite) {
-			if (!raw.startsWith(ORIGIN)) broken.push(`${page}: ${raw} (outside ${BASE}/)`)
+			// A full URL is a deliberate link to the umbrella site.
+			if (!URL.canParse(raw)) broken.push(`${page}: ${raw} (outside ${BASE}/)`)
 			continue
 		}
 		checked++
