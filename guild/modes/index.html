@@ -127,8 +127,8 @@ by hand.</p>
 <td>Prints one persona in full, with its standards and sources.</td>
 </tr>
 <tr>
-<td><code dir="auto">commission &lt;id&gt; [--as &lt;name&gt;] [--scope repo|user] [--auto] [--dry-run]</code></td>
-<td>Writes an automaton.</td>
+<td><code dir="auto">commission &lt;id&gt; [--as &lt;name&gt;] [--scope repo|user] [--auto] [--for &lt;interface&gt; [--sections &lt;file&gt;]] [--dry-run]</code></td>
+<td>Writes an automaton, and with <code dir="auto">--for</code>, the binding that lets another skill use it.</td>
 </tr>
 <tr>
 <td><code dir="auto">roster [--outdated]</code></td>
@@ -140,7 +140,7 @@ by hand.</p>
 </tr>
 <tr>
 <td><code dir="auto">decommission &lt;name&gt; [--scope repo|user] [--dry-run]</code></td>
-<td>Removes an automaton.</td>
+<td>Removes an automaton, and the binding <code dir="auto">--for</code> wrote with it.</td>
 </tr>
 </tbody>
 </table>
