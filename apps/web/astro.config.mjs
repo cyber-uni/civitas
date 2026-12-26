@@ -27,7 +27,8 @@ const MODES = ['browse', 'recommend', 'commission', 'customize', 'refit', 'roste
 
 export default defineConfig({
 	site: 'https://cyber-uni.github.io',
-	base,
+	// A PR preview builds under its own base, passed in SITE_BASE. The workflow moves hard-coded links there.
+	base: process.env.SITE_BASE ?? base,
 	redirects: Object.fromEntries(DESIGN_PAGES.map((page) => [`/${page}`, `${base}/design/${page}/`])),
 	integrations: [
 		starlight({
