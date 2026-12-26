@@ -1,5 +1,5 @@
 ---
-description: The test levels used, what each level covers, coverage expectations, test style, test doubles, and how flaky tests are handled.
+description: The test levels used, what each level covers, coverage expectations, test style, test doubles, cleanup, and how flaky tests are handled.
 tags: [testing, quality, tdd]
 ---
 
@@ -44,6 +44,12 @@ Most tests are unit tests. Write an integration test for each boundary. Keep end
 - Fake a boundary you own (storage, clock, random source, network client) with an in-memory implementation of its interface.
 - Mock only to check an interaction that is itself the behavior, such as "sends one email".
 - Never mock the unit under test, or a type you do not own. Wrap it first.
+
+## Cleanup
+
+- A test leaves nothing behind: files, folders, processes, ports, or environment changes. This holds when the test fails too.
+- Prefer cleanup in the shared test setup, such as one temp folder per run that the teardown deletes, over cleanup each test has to remember.
+- Check it once: run the suite and confirm that the system temp folder has no new entries from it.
 
 ## Flaky tests
 
