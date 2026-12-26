@@ -1,0 +1,1 @@
+/adversarial-tester Attack what CHANGE.md promises. The code to attack is this folder, on this machine; it needs only Node.js. None of it is released. Keep every attacker harmless and inside your throwaway folder. Nobody will answer questions, so finish the run and give the report as your reply.
