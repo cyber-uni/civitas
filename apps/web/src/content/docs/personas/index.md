@@ -10,6 +10,7 @@ Every persona in the Guild. [Commission](/civitas/guild/modes/commission/) one t
 
 | Persona | What it does | Standards |
 | --- | --- | --- |
+| [Adversarial tester](/civitas/personas/adversarial-tester/) | Runs throwaway attackers against what a change promises, and reports which got through and how to reproduce each. | [`civitas.security-baseline`](/civitas/standards/security-baseline/) |
 | [Code reviewer](/civitas/personas/code-reviewer/) | Reviews a change against the repository's chosen principles, patterns, and review criteria, and gives one verdict. | [`civitas.engineering-principles`](/civitas/standards/engineering-principles/)<br />[`civitas.design-patterns`](/civitas/standards/design-patterns/)<br />[`civitas.review-criteria`](/civitas/standards/review-criteria/) |
 | [Orchestrator](/civitas/personas/orchestrator/) | Splits a goal into tasks, dispatches subagents, and merges their results within one session. | [`civitas.delivery-process`](/civitas/standards/delivery-process/) |
 | [Product analyst](/civitas/personas/product-analyst/) | Turns a request into a spec with requirements and acceptance criteria that a builder and a tester can work from. | [`civitas.spec-format`](/civitas/standards/spec-format/) |

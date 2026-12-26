@@ -8,7 +8,7 @@ editUrl: "https://github.com/cyber-uni/civitas/edit/main/packages/civitas/refere
 
 The threat model to assume and the security checks to apply to a change, including the risks specific to code that agents write and run, with severity levels and how to report a finding.
 
-**Loaded by:** [Security reviewer](/civitas/personas/security-reviewer/)
+**Loaded by:** [Adversarial tester](/civitas/personas/adversarial-tester/), [Security reviewer](/civitas/personas/security-reviewer/)
 
 This is the default the plugin ships. To change it, [customize it](/civitas/guild/customize/) in your repository or
 user folder; a section you write under the same heading replaces the one here.
