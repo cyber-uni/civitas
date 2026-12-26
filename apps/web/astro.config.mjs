@@ -1,7 +1,6 @@
 // @ts-check
 import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
-import { previewBase } from './scripts/preview-base.mjs'
 
 // The site is a project Pages site, served under /civitas/. Links in content hard-code that prefix,
 // and scripts/check-links.mjs fails the build on one that leads nowhere.
@@ -28,7 +27,7 @@ const MODES = ['browse', 'recommend', 'commission', 'customize', 'refit', 'roste
 
 export default defineConfig({
 	site: 'https://cyber-uni.github.io',
-	// A PR preview builds under its own base, passed in SITE_BASE; previewBase() moves the hard-coded links there.
+	// A PR preview builds under its own base, passed in SITE_BASE. The workflow moves hard-coded links there.
 	base: process.env.SITE_BASE ?? base,
 	redirects: Object.fromEntries(DESIGN_PAGES.map((page) => [`/${page}`, `${base}/design/${page}/`])),
 	integrations: [
@@ -79,6 +78,5 @@ export default defineConfig({
 				},
 			],
 		}),
-		previewBase(),
 	],
 })

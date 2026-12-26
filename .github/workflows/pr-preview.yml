@@ -14,11 +14,13 @@ permissions: {}
 
 jobs:
   preview:
-    uses: repobuddy/.github/.github/workflows/pnpm-pages-preview.yml@v2
+    uses: repobuddy/.github/.github/workflows/pnpm-pages-preview.yml@feat/pages-preview-links # v2 once repobuddy/.github#113 is released
     permissions:
       contents: write # push to gh-pages
       pull-requests: write # the preview comment
     with:
       publish-dir: apps/web/dist
-      build-command: pnpm --filter web build
+      # astro build alone: the link check runs before the workflow moves links into the preview. The main
+      # build and verify still run it.
+      build-command: pnpm --filter web exec astro build
       node-version: '24'

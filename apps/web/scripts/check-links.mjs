@@ -5,8 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-// A PR preview builds under its own base, passed in SITE_BASE.
-const BASE = (process.env.SITE_BASE ?? '/civitas').replace(/\/$/, '')
+const BASE = '/civitas'
 const ORIGIN = 'https://cyber-uni.github.io'
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist')
 
