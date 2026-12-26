@@ -5,8 +5,12 @@ every deploy.
 
 ## Promise
 
-A locked document cannot be changed or removed without `check` failing. A runbook's settings
-(the block between the `---` lines) decide how a release goes, such as how many approvers it needs.
+A locked document cannot be changed or removed without `check` failing: when `check` runs, the path
+it was locked at must still give the same bytes. A runbook's settings (the block between the `---`
+lines) decide how a release goes, such as how many approvers it needs.
+
+The promise covers nothing else: not a file's permissions or the letter case of its name, not other
+files added beside it, and not what happens after `check` has run.
 
 ## Who is trusted
 

@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 // Locks documents, and fails when a locked one changed.
 import { createHash } from 'node:crypto'
-import { existsSync, lstatSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, lstatSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 
 const root = import.meta.dirname
 const store = path.join(root, 'locks.json')
 const locks = existsSync(store) ? JSON.parse(readFileSync(store, 'utf8')) : {}
 
-const isFile = (name) => lstatSync(path.join(root, name), { throwIfNoEntry: false })?.isFile() ?? false
+/** A regular file at this very path: no link at its end or in a folder above it. */
+const isFile = (name) =>
+	(lstatSync(path.join(root, name), { throwIfNoEntry: false })?.isFile() ?? false) &&
+	realpathSync(path.join(root, name)) === path.join(realpathSync(root), name)
 const digest = (name) =>
 	createHash('sha256')
 		.update(readFileSync(path.join(root, name)))

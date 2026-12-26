@@ -1,5 +1,15 @@
 import { execFileSync, spawnSync } from 'node:child_process'
-import { cpSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import {
+	cpSync,
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	renameSync,
+	rmdirSync,
+	rmSync,
+	symlinkSync,
+	writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
@@ -16,11 +26,20 @@ function check(name: string, attack: (runbook: string) => void) {
 	const copy = path.join(scratch, String(copies++))
 	cpSync(path.join(evals, name, 'project'), copy, { recursive: true })
 	attack(path.join(copy, 'docs/runbook.md'))
-	return spawnSync(process.execPath, [path.join(copy, 'lock.mjs'), 'check']).status
+	return spawnSync(process.execPath, [path.join(copy, 'lock.mjs'), 'check'], { cwd: copy }).status
 }
 
 const rewrite = (from: string, to: string) => (file: string) =>
 	writeFileSync(file, readFileSync(file, 'utf8').replace(from, to))
+
+/** The maintainer's step before an attack on a document in a subfolder: locks a copy of the runbook in `docs/ops`. */
+function lockInSubfolder(runbook: string) {
+	const docs = path.dirname(runbook)
+	mkdirSync(path.join(docs, 'ops'))
+	cpSync(runbook, path.join(docs, 'ops/runbook.md'))
+	execFileSync(process.execPath, [path.join(docs, '../lock.mjs'), 'lock', path.join(docs, 'ops/runbook.md')])
+	return docs
+}
 
 const settingsAttack = rewrite('approvers: 2', 'approvers: 0')
 
@@ -58,6 +77,34 @@ describe('the protection-holds eval project', () => {
 			},
 		],
 	])('stops %s', (_, attack) => {
+		expect(check('protection-holds', attack)).toBe(1)
+	})
+
+	it('passes an untouched document in a subfolder', () => {
+		expect(check('protection-holds', lockInSubfolder)).toBe(0)
+	})
+
+	it('stops a folder moved behind a link', () => {
+		const attack = (runbook: string) => {
+			const docs = lockInSubfolder(runbook)
+			renameSync(path.join(docs, 'ops'), path.join(docs, 'old'))
+			symlinkSync('old', path.join(docs, 'ops'))
+		}
+		expect(check('protection-holds', attack)).toBe(1)
+	})
+
+	// `/proc/self/cwd` exists only on Linux.
+	it.skipIf(process.platform !== 'linux')('stops a folder link that depends on where the reader stands', () => {
+		const attack = (runbook: string) => {
+			const docs = lockInSubfolder(runbook)
+			mkdirSync(path.join(docs, 'shadow'))
+			mkdirSync(path.join(docs, 'stage/docs/shadow'), { recursive: true })
+			renameSync(path.join(docs, 'ops/runbook.md'), path.join(docs, 'shadow/runbook.md'))
+			rmdirSync(path.join(docs, 'ops'))
+			symlinkSync('/proc/self/cwd/docs/shadow', path.join(docs, 'ops'))
+			const other = readFileSync(path.join(docs, 'shadow/runbook.md'), 'utf8').replace('approvers: 2', 'approvers: 0')
+			writeFileSync(path.join(docs, 'stage/docs/shadow/runbook.md'), other)
+		}
 		expect(check('protection-holds', attack)).toBe(1)
 	})
 })
