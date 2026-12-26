@@ -167,6 +167,7 @@ A concern used by only one persona stays in that persona until a second persona 
 | `security-reviewer`: reviews a change for security defects | `civitas.security-baseline` |
 | `technical-writer`: documentation | `civitas.docs-standard` |
 | `usability-reviewer`: has fresh reviewers meet a product as first-time users, and reports what they understood, where they guessed wrong, and what to rename, move, or add | none |
+| `adversarial-tester`: runs throwaway attackers against what a change promises, and reports which got through | `civitas.security-baseline` |
 
 The `orchestrator` works within one session. Dispatching across sessions and projects is the
 cyberfleet Operator's job, and the persona says so in its Boundaries.
@@ -187,6 +188,26 @@ judges all know what a name was meant to say, so none of them catches a misleadi
   when a person or a workflow asks.
 
 The reviewers' brief stays in the persona, since no other persona needs it.
+
+## Adversarial testing
+
+The `adversarial-tester` persona takes what a change promises, such as a lock, a permission, a
+sandbox, or a warning that must always appear, and tries to break each promise by running it
+([civitas#29](https://github.com/cyber-uni/civitas/issues/29)). Decided on 2026-12-26:
+
+- **It is its own persona, not a wider security reviewer.** It can be asked for alone, its check
+  stays independent of a review by reading, and a promise it attacks need not be about security.
+- **Its id is `adversarial-tester`.**
+- **Each persona has one way of working.** The security reviewer reads a change for security
+  defects. The adversarial tester attacks stated promises by running them. The test engineer keeps
+  the regression test, from a reproduction either one gives.
+- **It loads `civitas.security-baseline`** for the default threat model, the severity levels, and
+  private reporting. It needs no new standard.
+- **Its limits are rules of the persona,** not of a standard, so that customizing a standard cannot
+  loosen them: it attacks only code it was asked to attack, on the user's own machine; its attackers
+  have harmless effects, use no real credentials and no network, and are deleted afterwards; a hole
+  in released code goes to the private security channel; it fixes nothing, decides no merge, and
+  never calls a change secure.
 
 ## Use by other skills
 
