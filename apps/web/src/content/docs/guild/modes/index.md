@@ -32,10 +32,10 @@ node <plugin>/skills/guild/scripts/civitas.mjs <command> ...
 | --- | --- |
 | `persona list [query]` | Prints each persona's id, title, and summary. |
 | `persona show <id>` | Prints one persona in full, with its standards and sources. |
-| `commission <id> [--as <name>] [--scope repo\|user] [--auto] [--dry-run]` | Writes an automaton. |
+| `commission <id> [--as <name>] [--scope repo\|user] [--auto] [--for <interface> [--sections <file>]] [--dry-run]` | Writes an automaton, and with `--for`, the binding that lets another skill use it. |
 | `roster [--outdated]` | Lists the automatons, or only those whose persona has a newer version. |
 | `refit <name> [--scope repo\|user] [--dry-run]` | Regenerates an automaton and shows the diff. |
-| `decommission <name> [--scope repo\|user] [--dry-run]` | Removes an automaton. |
+| `decommission <name> [--scope repo\|user] [--dry-run]` | Removes an automaton, and the binding `--for` wrote with it. |
 
 Add `--json` for JSON output. `--root <folder>` sets the repository root, which is otherwise the nearest
 folder that holds `.git`. The script exits 0 on success, 1 when a command cannot complete, and 2 on bad
