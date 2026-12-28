@@ -160,7 +160,7 @@ A concern used by only one persona stays in that persona until a second persona 
 | --- | --- |
 | `orchestrator`: splits a goal into tasks, dispatches subagents, and merges their results in one session | `civitas.delivery-process` |
 | `product-analyst`: turns a request into a spec with acceptance criteria | `civitas.spec-format` |
-| `software-architect`: module boundaries, dependencies, and patterns | `civitas.engineering-principles` `civitas.design-patterns` `civitas.architecture-decisions` |
+| `software-architect`: module boundaries, dependencies, public API design, and naming consistency | `civitas.engineering-principles` `civitas.design-patterns` `civitas.architecture-decisions` |
 | `software-process-architect`: how a change moves from idea to release | `civitas.engineering-principles` `civitas.delivery-process` |
 | `test-engineer`: test strategy and the tests themselves | `civitas.test-strategy` |
 | `code-reviewer`: reviews a change against the chosen standards | `civitas.engineering-principles` `civitas.design-patterns` `civitas.review-criteria` |
@@ -171,6 +171,14 @@ A concern used by only one persona stays in that persona until a second persona 
 
 The `orchestrator` works within one session. Dispatching across sessions and projects is the
 cyberfleet Operator's job, and the persona says so in its Boundaries.
+
+## Persona brevity
+
+Decided on 2026-12-28. The agent that runs a commissioned persona already knows how to review and
+design. Each persona states its focus in a few short lines (identity, domain, decisions,
+boundaries, output), not a detailed procedure. Defaults under `references/` stay short the same
+way: enough to customize, not a playbook. Apply this when editing an existing persona; new
+personas follow it from the start.
 
 ## Usability review
 
