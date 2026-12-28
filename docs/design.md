@@ -151,6 +151,7 @@ loads it follows.
 | `civitas.security-baseline` | The threat model and the checks to apply. |
 | `civitas.docs-standard` | Audience, structure, and the writing standard. |
 | `civitas.spec-format` | How requirements and acceptance criteria are written. |
+| `civitas.project-vision` | The project's goal and vision, and what counts as its public surface. |
 
 A concern used by only one persona stays in that persona until a second persona needs it.
 
@@ -168,9 +169,26 @@ A concern used by only one persona stays in that persona until a second persona 
 | `technical-writer`: documentation | `civitas.docs-standard` |
 | `usability-reviewer`: has fresh reviewers meet a product as first-time users, and reports what they understood, where they guessed wrong, and what to rename, move, or add | none |
 | `adversarial-tester`: runs throwaway attackers against what a change promises, and reports which got through | `civitas.security-baseline` |
+| `oracle`: judges goal and vision fit, public surface-area change, and whether the API is right for users | `civitas.project-vision` |
 
 The `orchestrator` works within one session. Dispatching across sessions and projects is the
 cyberfleet Operator's job, and the persona says so in its Boundaries.
+
+## Oracle
+
+The `oracle` persona judges whether a change fits the project's goal and vision, whether it
+changes the public surface area, and whether the API is right from a user's point of view.
+Decided on 2026-12-28:
+
+- **It is its own persona.** `software-architect` covers overall design, public-API structure, and
+  naming consistency. `code-reviewer` covers line-by-line correctness and the review criteria.
+  The Oracle asks whether the change belongs and whether the surface is the right one to offer.
+- **Its id is `oracle`.**
+- **It loads `civitas.project-vision`** for the default goal, vision, and public-surface rules.
+- **It must work on external contributor PRs.** It never demands that a contributor write a full
+  spec; gaps can be backfilled in a follow-up issue.
+- **Its persona text stays short.** The agent already knows how to review; the persona states the
+  focus, the hand-offs, and the output shape.
 
 ## Usability review
 
