@@ -15,40 +15,11 @@ user folder; a section you write under the same heading replaces the one here.
 
 ## When to record
 
-Record a decision when it is one of these:
+Record when the decision is costly to reverse, affects more than one module or team, chooses between reasonable options, or adopts/replaces a significant dependency. Do not record what the code, a linter, or an existing record already settles.
 
-- It is costly to reverse: a language, a framework, a data store, a public API shape, a module boundary, or a protocol.
-- It affects more than one module or team.
-- It chooses between options that a reasonable engineer could weigh differently.
-- It adopts, replaces, or removes a significant dependency.
+## Records
 
-Do not record a decision that the code, a linter, or an existing record already makes.
-
-## Where records live
-
-- Keep records in `docs/adr/` in the repository, one file per decision.
-- Name each file `NNNN-<short-title>.md`, with `NNNN` the next free four-digit number.
-- Never renumber or delete a record. Mark it superseded instead.
-
-## Record format
-
-Each record has these sections:
-
-- **Title:** the decision as a short imperative phrase, such as "Use PostgreSQL for order storage".
-- **Status:** Proposed, Accepted, Rejected, Deprecated, or Superseded by `NNNN`.
-- **Date:** the date the status last changed.
-- **Context:** the forces at play: requirements, constraints, and what is true now. State facts, with a source for each claim about an external product.
-- **Options:** each option considered, with its main benefit and main cost.
-- **Decision:** the option chosen, in one or two sentences.
-- **Consequences:** what becomes easier, what becomes harder, and any follow-up work.
-
-## Status and supersession
-
-- A record starts as Proposed and changes to Accepted only after the people named in the Approval section agree.
-- To change an accepted decision, write a new record. Set the old record's status to "Superseded by `NNNN`" and link both ways.
-- Never edit the Decision section of an accepted record.
-
-## Approval
-
-- An agent may draft a record and set it to Proposed. Only a human maintainer sets it to Accepted or Rejected.
-- Link the record from the pull request that implements it.
+- Live in `docs/adr/`, named `NNNN-<short-title>.md`. Never renumber or delete; supersede instead.
+- Sections: Title, Status (Proposed / Accepted / Rejected / Deprecated / Superseded by `NNNN`), Date, Context, Options, Decision, Consequences.
+- An agent may draft as Proposed; only a human maintainer Accepts or Rejects. Link from the implementing pull request.
+- To change an accepted decision, write a new record and mark the old one superseded. Never edit an accepted Decision section.
