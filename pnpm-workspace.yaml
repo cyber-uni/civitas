@@ -14,3 +14,6 @@ onlyBuiltDependencies:
 # makes a too-young package an error instead of a silent exclusion.
 minimumReleaseAge: 1440 # 1 day
 minimumReleaseAgeStrict: true
+# Exempt until 2026-12-29T18:03:00Z, when the release is a day old; remove it after. It reads AIL 0.1.
+minimumReleaseAgeExclude:
+  - cyber-agentkit@3.5.0
